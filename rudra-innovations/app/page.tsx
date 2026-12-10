@@ -1,4 +1,6 @@
 import Hero from "@/components/sections/Hero";
+import Work from "@/components/sections/Work";
+import Capabilities from "@/components/sections/Capabilities";
 import Services from "@/components/sections/Services";
 import Industries from "@/components/sections/Industries";
 import HydraSense from "@/components/sections/HydraSense";
@@ -13,7 +15,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Work />
       <Services />
+      <Capabilities />
       <Industries />
       <HydraSense />
       <Industry40 />

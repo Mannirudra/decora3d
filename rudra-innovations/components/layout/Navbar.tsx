@@ -18,10 +18,10 @@ const services = [
 
 const navLinks = [
   { name: "Services", href: "#services", hasDropdown: true },
+  { name: "Work", href: "#work" },
+  { name: "Capabilities", href: "#capabilities" },
   { name: "Industries", href: "#industries" },
   { name: "HydraSense", href: "#hydrasense" },
-  { name: "Industry 4.0", href: "#industry40" },
-  { name: "Projects", href: "#projects" },
   { name: "About", href: "#why-rudra" },
   { name: "Contact", href: "#contact" },
 ];
