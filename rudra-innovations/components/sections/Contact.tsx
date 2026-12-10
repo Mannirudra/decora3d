@@ -12,7 +12,7 @@ const services = [
   "Industrial Design",
   "CAD / CAM / CAE",
   "Additive Manufacturing",
-  "Sheet-Metal Tool & Die",
+  "Tool, Die & Mould",
   "Industry 4.0",
   "AI Vision Systems",
   "Machine Monitoring",

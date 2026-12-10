@@ -43,7 +43,7 @@ const industries = [
   {
     name: "Consumer Products",
     description: "Ergonomic product design, injection-molded parts, rapid prototyping, retail-ready aesthetics.",
-    capabilities: ["Industrial Design", "Design for Moulding", "Prototyping", "CMF Design"],
+    capabilities: ["Industrial Design", "Injection Moulds", "Prototyping", "CMF Design"],
     color: "#E10600",
     icon: (
       <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">

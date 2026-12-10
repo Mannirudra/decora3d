@@ -62,10 +62,10 @@ const services = [
   },
   {
     id: "05",
-    title: "Sheet-Metal Tool & Die",
+    title: "Tool, Die & Mould",
     description:
-      "Press tools and dies for sheet-metal parts — strip layout, die design and die structural (DSI) simulation before steel is cut.",
-    tags: ["Press Tools", "Progressive & Compound Dies", "Strip Layout", "Die Simulation (DSI)"],
+      "Sheet-metal press tools, dies and complete injection moulds — designed and simulated in-house, then built in our own tool room.",
+    tags: ["Press Tools & Dies", "Injection Moulds", "Die Simulation (DSI)", "In-house Tool Room"],
     gradient: "from-[#E10600]/10 to-transparent",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">

@@ -3,7 +3,8 @@
  * "Capabilities" section.
  *
  * Only processes Rudra actually offers are listed (no CNC machining or
- * sheet-metal fabrication). ⚠ Still to confirm: resin printer envelope.
+ * sheet-metal fabrication services). Tool-room machines are used to build our
+ * own tools, dies and moulds. ⚠ Machine envelopes / tolerances not yet supplied.
  */
 
 export interface Capability {
@@ -40,7 +41,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         process: "Resin (MSLA)",
         equipment: "In-house resin (MSLA) printers",
-        envelope: "220 × 125 × 250 mm",
+        envelope: "180 × 230 × 120 mm",
         tolerance: "± 0.1 mm",
         materials: "Standard, tough, high-temp resins",
         inHouse: true,
@@ -49,14 +50,60 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   },
   {
     id: "tooling",
-    name: "Tool & Die",
+    name: "Tool, Die & Mould",
     items: [
       {
         process: "Sheet-metal press tools & dies",
-        equipment: "Strip layout, die design + die structural integrity (DSI) FEA",
-        envelope: "Upper die · punch · lower die",
+        equipment: "Strip layout, die design, DSI simulation, build in own tool room",
+        envelope: "Blanking · piercing · forming · progressive",
         tolerance: "Per part drawing",
         materials: "Per tool specification",
+        inHouse: true,
+      },
+      {
+        process: "Injection moulds",
+        equipment: "Complete mould: design, machining and assembly in own tool room",
+        envelope: "Single & multi-cavity",
+        tolerance: "Per part drawing",
+        materials: "Per mould specification",
+        inHouse: true,
+      },
+    ],
+  },
+  {
+    id: "toolroom",
+    name: "Tool Room",
+    items: [
+      {
+        process: "Wire-cut EDM",
+        equipment: "Wire-cut machine",
+        envelope: "—",
+        tolerance: "—",
+        materials: "Hardened tool steels, punches, die inserts",
+        inHouse: true,
+      },
+      {
+        process: "Milling",
+        equipment: "Milling machine",
+        envelope: "—",
+        tolerance: "—",
+        materials: "Die plates, mould bases, holders",
+        inHouse: true,
+      },
+      {
+        process: "Surface grinding",
+        equipment: "2 × surface grinders",
+        envelope: "—",
+        tolerance: "—",
+        materials: "Die plates, punches, inserts",
+        inHouse: true,
+      },
+      {
+        process: "Turning",
+        equipment: "Lathe",
+        envelope: "—",
+        tolerance: "—",
+        materials: "Pillars, bushes, guide components",
         inHouse: true,
       },
     ],
@@ -122,5 +169,7 @@ export const ENGINEERING_STACK = [
   "Die structural FEA",
   "3D printing",
   "Press tools & dies",
+  "Injection moulds",
+  "Wire-cut · milling · grinding",
   "Embedded & IoT",
 ];

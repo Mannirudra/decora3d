@@ -11,7 +11,7 @@ const services = [
   { name: "Product Design & Dev", href: "/#services" },
   { name: "CAD / CAM / CAE", href: "/#services" },
   { name: "Additive Manufacturing", href: "/#services" },
-  { name: "Sheet-Metal Tool & Die", href: "/#services" },
+  { name: "Tool, Die & Mould", href: "/#services" },
   { name: "Industry 4.0", href: "/#industry40" },
   { name: "AI Vision Systems", href: "/#ai-vision" },
   { name: "Automation Systems", href: "/#services" },

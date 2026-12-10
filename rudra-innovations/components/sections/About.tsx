@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { ARMY_QUOTE, MILESTONES, RECOGNITION, STATS, type Recognition } from "@/lib/content/about";
+import { MILESTONES, RECOGNITION, STATS, type Recognition } from "@/lib/content/about";
 
 function CertificateViewer({ item, onClose }: { item: Recognition; onClose: () => void }) {
   useEffect(() => {
@@ -95,9 +95,9 @@ export default function About() {
           ))}
         </div>
 
-        {/* Timeline + Army quote */}
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 mb-24">
-          <ol className="relative border-l border-white/10 ml-2">
+        {/* Timeline */}
+        <div className="mb-24">
+          <ol className="relative border-l border-white/10 ml-2 max-w-3xl">
             {MILESTONES.map((m, i) => (
               <motion.li
                 key={m.year + m.title}
@@ -110,23 +110,11 @@ export default function About() {
                 <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#E10600] ring-4 ring-[#E10600]/15" />
                 <div className="font-mono text-[11px] tracking-widest text-[#E10600] uppercase">{m.year}</div>
                 <h3 className="text-white font-semibold mt-1">{m.title}</h3>
-                <p className="text-[#888] text-sm leading-relaxed mt-1.5 max-w-xl">{m.body}</p>
+                <p className="text-[#888] text-sm leading-relaxed mt-1.5 max-w-2xl">{m.body}</p>
               </motion.li>
             ))}
           </ol>
 
-          <motion.blockquote
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="self-start lg:sticky lg:top-28 border border-white/10 rounded-xl p-8 bg-gradient-to-br from-[#E10600]/10 to-transparent"
-          >
-            <div className="text-[#E10600] text-6xl leading-none" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              &ldquo;
-            </div>
-            <p className="text-white text-lg leading-relaxed -mt-4">{ARMY_QUOTE.text}</p>
-            <footer className="mt-6 font-mono text-xs text-[#888] tracking-wide">{ARMY_QUOTE.source}</footer>
-          </motion.blockquote>
         </div>
 
         {/* Recognition */}

@@ -3,8 +3,7 @@
  *
  * Facts below come from the founder and from the certificates on file
  * (World Manufacturing Congress & Awards, Siemens PLM, Indian Army letter).
- * The Army letter itself is NOT published (unit letterhead, reference number,
- * signatures); only a short quote is used.
+ * The Army letter is NOT published or quoted (owner's decision).
  */
 
 export const STATS = [
@@ -34,7 +33,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: "Then",
     title: "From prints to products",
-    body: "Customers came back with bigger problems: full product design, sheet-metal press tools with die simulation, and control electronics for hydraulic equipment.",
+    body: "Customers came back with bigger problems: full product design, sheet-metal press tools and injection moulds, and control electronics for hydraulic equipment. We set up our own tool room — wire-cut, milling, surface grinding and turning — to build those tools ourselves.",
   },
   {
     year: "2023",
@@ -44,12 +43,12 @@ export const MILESTONES: Milestone[] = [
   {
     year: "2024",
     title: "Working with the Indian Army",
-    body: "Co-developed a Doppler-radar anti-collision device for gun-towing vehicles, acknowledged in a letter of appreciation.",
+    body: "Co-developed a Doppler-radar anti-collision device for gun-towing vehicles.",
   },
   {
     year: "Today",
     title: "200+ projects, 50+ customers",
-    body: "An ISO 9001 engineering studio and print farm in Sector 88, Gurgaon, taking products from concept to production.",
+    body: "ISO 9001 certified, with an engineering studio, print farm and tool room — taking products from concept to production.",
   },
 ];
 
@@ -96,8 +95,3 @@ export const RECOGNITION: Recognition[] = [
     recipient: "Manish Saini",
   },
 ];
-
-export const ARMY_QUOTE = {
-  text: "On behalf of Indian Army, I extend our sincere appreciation to Rudra Innovations for co-developing the Anti-Collision Device for Gun Towing Vehicles.",
-  source: "Indian Army · Letter of appreciation, November 2024",
-};
