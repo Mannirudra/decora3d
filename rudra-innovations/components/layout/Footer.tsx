@@ -116,7 +116,7 @@ export default function Footer() {
             {/* Social links: add real profile URLs to show icons */}
             <div className="flex gap-3 mt-8">
               {[
-                { icon: Linkedin, href: "" },
+                { icon: Linkedin, href: COMPANY.linkedin },
                 { icon: Twitter, href: "" },
                 { icon: Instagram, href: "" },
                 { icon: Youtube, href: "" },
@@ -124,6 +124,9 @@ export default function Footer() {
                 <a
                   key={i}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rudra Innovations on LinkedIn"
                   className="w-9 h-9 border border-white/10 flex items-center justify-center text-[#666] hover:border-[#E10600] hover:text-[#E10600] transition-all"
                 >
                   <Icon size={15} />
@@ -182,8 +185,7 @@ export default function Footer() {
             <div className="mt-8 p-4 glass border border-white/05 rounded">
               <div className="section-label mb-2">Certifications</div>
               <div className="flex flex-wrap gap-2 mt-3">
-                {/* Add "ISO 9001" etc. only once certified */}
-                {["MSME", "Make in India"].map((cert) => (
+                {["ISO 9001", "MSME", "Make in India"].map((cert) => (
                   <span key={cert} className="text-[10px] text-[#666] border border-white/10 px-2 py-1 font-mono">
                     {cert}
                   </span>

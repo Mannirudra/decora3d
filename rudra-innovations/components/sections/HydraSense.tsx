@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { CheckCircle, ArrowRight, Wifi, Shield, Zap, Eye } from "lucide-react";
 
 const features = [
@@ -93,83 +94,29 @@ export default function HydraSense() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            {/* Product diagram */}
-            <div className="relative aspect-square max-w-lg mx-auto">
-              {/* Outer ring */}
-              <div className="absolute inset-0 rounded-full border border-[#E10600]/10 animate-spin" style={{ animationDuration: "30s" }} />
-              <div className="absolute inset-4 rounded-full border border-[#E10600]/08 animate-spin" style={{ animationDuration: "20s", animationDirection: "reverse" }} />
-
-              {/* Center product box */}
-              <div className="absolute inset-16 flex items-center justify-center">
-                <div className="relative w-full h-full glass border border-[#E10600]/20 rounded-2xl flex items-center justify-center red-glow-sm overflow-hidden">
-                  {/* Scan animation */}
-                  <div className="ai-scanner" />
-
-                  {/* Product silhouette */}
-                  <div className="text-center p-8">
-                    <div className="font-mono text-[#E10600] text-sm mb-4 tracking-[0.2em]">HYDRASENSE</div>
-                    <div className="relative mx-auto w-32 h-32">
-                      {/* Car carrier diagram */}
-                      <svg viewBox="0 0 120 120" className="w-full h-full text-[#E10600]/60" fill="none" stroke="currentColor" strokeWidth="1">
-                        {/* Truck body */}
-                        <rect x="10" y="60" width="100" height="30" rx="3" />
-                        {/* Hydraulic arms */}
-                        <line x1="25" y1="60" x2="20" y2="30" strokeWidth="2" />
-                        <line x1="60" y1="60" x2="60" y2="25" strokeWidth="2" />
-                        <line x1="95" y1="60" x2="100" y2="30" strokeWidth="2" />
-                        {/* Cars */}
-                        <rect x="15" y="24" width="25" height="12" rx="2" className="text-white/20" stroke="currentColor" />
-                        <rect x="50" y="18" width="25" height="12" rx="2" className="text-white/20" stroke="currentColor" />
-                        <rect x="80" y="24" width="25" height="12" rx="2" className="text-white/20" stroke="currentColor" />
-                        {/* Sensor dots */}
-                        <circle cx="20" cy="24" r="3" className="fill-current text-[#E10600]" />
-                        <circle cx="60" cy="18" r="3" className="fill-current text-[#E10600]" />
-                        <circle cx="100" cy="24" r="3" className="fill-current text-[#E10600]" />
-                        {/* Wheels */}
-                        <circle cx="30" cy="93" r="6" />
-                        <circle cx="90" cy="93" r="6" />
-                      </svg>
-                    </div>
-                    <div className="mt-4 flex justify-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                      <span className="font-mono text-[10px] text-[#555]">SYSTEM ACTIVE</span>
-                    </div>
-                  </div>
+            {/* Real unit — HydraSense control pendants */}
+            <div className="relative max-w-lg mx-auto">
+              <div className="absolute -inset-6 rounded-3xl bg-[#E10600] opacity-[0.06] blur-3xl pointer-events-none" />
+              <div className="relative overflow-hidden border border-[#E10600]/25 bg-[#111] red-glow-sm">
+                <Image
+                  src="/work/hydrasense/1.webp"
+                  alt="HydraSense deck control pendants for a car-carrier trailer, with deck-position diagram and indicators"
+                  width={1231}
+                  height={1099}
+                  sizes="(min-width: 1024px) 512px, 100vw"
+                  className="w-full h-auto"
+                />
+                <div className="ai-scanner" />
+                <div className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-white bg-black/75 px-2 py-1">
+                  HYDRASENSE · CONTROL UNIT
                 </div>
               </div>
-
-              {/* Sensor nodes */}
-              {[
-                { angle: 0, label: "COLLISION DETECT" },
-                { angle: 90, label: "VEHICLE SENSOR" },
-                { angle: 180, label: "HYDRAULIC CTRL" },
-                { angle: 270, label: "IoT GATEWAY" },
-              ].map((node, i) => {
-                const rad = (node.angle * Math.PI) / 180;
-                const x = 50 + 45 * Math.cos(rad);
-                const y = 50 + 45 * Math.sin(rad);
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 + i * 0.15 }}
-                    style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
-                    className="absolute"
-                  >
-                    <div className="w-3 h-3 rounded-full bg-[#E10600] red-glow-sm animate-pulse" />
-                    <div className={`absolute font-mono text-[8px] text-[#E10600]/60 whitespace-nowrap ${
-                      i === 0 ? "top-full mt-1 left-1/2 -translate-x-1/2" :
-                      i === 1 ? "left-full ml-2 top-1/2 -translate-y-1/2" :
-                      i === 2 ? "bottom-full mb-1 left-1/2 -translate-x-1/2" :
-                      "right-full mr-2 top-1/2 -translate-y-1/2"
-                    }`}>
-                      {node.label}
-                    </div>
-                  </motion.div>
-                );
-              })}
+              <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#555] uppercase tracking-widest">
+                <span>Designed &amp; assembled in-house</span>
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> Production units
+                </span>
+              </div>
             </div>
           </motion.div>
 
@@ -227,7 +174,7 @@ export default function HydraSense() {
                 Request Product Demo <ArrowRight size={14} />
               </a>
               <a href="#contact" className="btn-secondary text-xs py-3 px-6">
-                Download Datasheet
+                Request Datasheet
               </a>
             </motion.div>
           </div>

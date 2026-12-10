@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { CAPABILITY_GROUPS, ENGINEERING_STACK } from "@/lib/content/capabilities";
+import Image from "next/image";
+import { CAPABILITY_GROUPS, ENGINEERING_STACK, LAB_PHOTOS } from "@/lib/content/capabilities";
 
 const COLUMNS = ["Process", "Equipment", "Envelope", "Tolerance", "Materials"] as const;
 
@@ -21,6 +22,33 @@ export default function Capabilities() {
           subtitle="What we design for, and what we build on."
           className="mb-10"
         />
+
+        {/* Inside the lab */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-12">
+          {LAB_PHOTOS.map((photo, i) => (
+            <motion.figure
+              key={photo.src}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group relative aspect-[4/5] overflow-hidden border border-white/10"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-3 left-3 right-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white">
+                <span className="w-4 h-px bg-[#E10600]" />
+                {photo.caption}
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
 
         <ul className="flex flex-wrap gap-2 mb-12" aria-label="Engineering stack">
           {ENGINEERING_STACK.map((s) => (

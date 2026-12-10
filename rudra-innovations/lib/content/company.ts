@@ -16,6 +16,7 @@ export const COMPANY = {
     country: "IN",
   },
   gstin: "06DYCPS2123F1ZP",
+  linkedin: "https://www.linkedin.com/company/90907680",
   verticals: [
     "Automotive Engineering",
     "Product Design & Development",

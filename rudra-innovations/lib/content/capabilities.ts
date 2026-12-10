@@ -34,7 +34,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     items: [
       {
         process: "FDM / FFF",
-        equipment: "Industrial & desktop FDM fleet",
+        equipment: "In-house FDM print farm + large-format FDM",
         envelope: "300 × 300 × 400 mm",
         tolerance: "± 0.2 mm",
         materials: "PLA, PETG, ABS, ASA, Nylon, CF-filled",
@@ -42,7 +42,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       },
       {
         process: "Resin (MSLA)",
-        equipment: "High-resolution resin printers",
+        equipment: "In-house resin (MSLA) printers",
         envelope: "220 × 125 × 250 mm",
         tolerance: "± 0.1 mm",
         materials: "Standard, tough, high-temp resins",
@@ -155,6 +155,20 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
 ];
 
 /** Short engineering-stack strip shown above the table */
+export interface LabPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+/** Photos of our own facility, Sector 88, Gurgaon */
+export const LAB_PHOTOS: LabPhoto[] = [
+  { src: "/lab/print-farm.webp", alt: "Rack of FDM 3D printers in the Rudra print farm", caption: "FDM print farm" },
+  { src: "/lab/large-format-fdm.webp", alt: "Large-format FDM printer alongside desktop printers", caption: "Large-format FDM" },
+  { src: "/lab/electronics-bench.webp", alt: "Engineer wiring control units at the electronics bench", caption: "Electronics assembly" },
+  { src: "/lab/studio.webp", alt: "Rudra Innovations studio wall with red brand wall and mural", caption: "Studio · Gurgaon" },
+];
+
 export const ENGINEERING_STACK = [
   "Industrial sketching",
   "SolidWorks",
