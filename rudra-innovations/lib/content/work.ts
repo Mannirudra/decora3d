@@ -96,19 +96,23 @@ export const WORK: WorkItem[] = [
     ],
   },
   {
-    slug: "field-prototype",
-    title: "Rugged Field Device Prototype",
-    category: "Machines & Prototypes",
+    slug: "aerostrap",
+    title: "AeroStrap — Drone Payload Release",
+    category: "Defence",
     summary:
-      "Functional prototype with integrated electronics, antenna and servo-actuated mechanism — printed, assembled and trialled in-house.",
+      "Our in-house product: a strap-on receiver and handheld remote that turn standard quadcopters into payload-delivery platforms — for defence, emergency supply drops and sensor deployment.",
     images: [
-      img("field-prototype", 1, "Functional field device prototype — side view", undefined, "cover"),
-      img("field-prototype", 2, "Functional field device prototype — servo mechanism", undefined, "cover"),
+      img("aerostrap", 1, "AeroStrap strap-on receiver unit with payload", "Strap-on receiver (payload module)", "cover"),
+      img("aerostrap", 2, "AeroStrap receiver — release mechanism", "Servo release mechanism", "cover"),
+      img("aerostrap", 3, "AeroStrap remote transmitter and mounting strap", "Remote transmitter unit"),
     ],
     facts: [
-      { label: "Process", value: "FDM printing · assembly" },
-      { label: "Integration", value: "Electronics · RF · actuation" },
+      { label: "Payload", value: "1 kg" },
+      { label: "Fit", value: "Strap-on · any quadcopter" },
+      { label: "Deployment", value: "Case to airborne < 2 min" },
+      { label: "Power", value: "Li-ion · USB-C charging" },
     ],
+    featured: true,
   },
   {
     slug: "ev-scooter-platform",

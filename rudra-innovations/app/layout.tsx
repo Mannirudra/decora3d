@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { COMPANY } from "@/lib/content/company";
 
 export const metadata: Metadata = {
   title: "Rudra Innovations | Engineering Possibilities",
@@ -70,7 +71,19 @@ export default function RootLayout({
               url: "https://www.rudrainnovations.com",
               description:
                 "Premium engineering technology company delivering end-to-end engineering solutions from concept to creation.",
-              serviceArea: "India",
+              logo: `${COMPANY.url}/brand/logo-on-light.svg`,
+              email: COMPANY.email,
+              telephone: COMPANY.phoneE164,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: `${COMPANY.address.line1}, ${COMPANY.address.line2}`,
+                addressLocality: COMPANY.address.city,
+                addressRegion: COMPANY.address.region,
+                postalCode: COMPANY.address.postalCode,
+                addressCountry: COMPANY.address.country,
+              },
+              areaServed: ["IN", "AE", "EU"],
+              knowsAbout: COMPANY.verticals,
               offers: [
                 {
                   "@type": "Offer",

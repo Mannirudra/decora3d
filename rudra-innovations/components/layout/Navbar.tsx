@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
+import { COMPANY } from "@/lib/content/company";
 import { Menu, X, ChevronDown } from "lucide-react";
 
 const services = [
@@ -49,32 +51,16 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="w-9 h-9 bg-[#E10600] flex items-center justify-center clip-hex">
-                <span
-                  className="text-white font-bold text-sm"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
-                >
-                  RI
-                </span>
-              </div>
-              <div className="absolute inset-0 bg-[#E10600] opacity-0 group-hover:opacity-30 blur-md transition-all duration-300" />
-            </div>
-            <div>
-              <div
-                className="text-white font-bold text-lg leading-none tracking-wide"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.08em" }}
-              >
-                RUDRA INNOVATIONS
-              </div>
-              <div
-                className="text-[#E10600] text-[0.6rem] tracking-[0.25em] uppercase"
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
-              >
-                Engineering Possibilities
-              </div>
-            </div>
+          <Link href="/" className="flex items-center group" aria-label="Rudra Innovations — home">
+            <Image
+              src="/brand/logo-on-dark.svg"
+              alt="Rudra Innovations — Engineering Possibilities"
+              width={4288}
+              height={480}
+              priority
+              unoptimized
+              className="h-7 sm:h-8 w-auto"
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -188,7 +174,7 @@ export default function Navbar() {
             </div>
 
             <div className="mt-12 section-label">
-              <p className="text-[#555] text-xs">rudrainnovation.rlbs@gmail.com</p>
+              <p className="text-[#555] text-xs">{COMPANY.email} · {COMPANY.phoneDisplay}</p>
             </div>
           </motion.div>
         )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send, MessageCircle } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { COMPANY, ADDRESS_ONE_LINE } from "@/lib/content/company";
 
 const services = [
   "Product Design & Development",
@@ -40,8 +41,20 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // No backend yet: hand the inquiry to the visitor's email client, pre-filled.
+    // TODO: replace with a server route (e.g. Resend / SMTP) so leads are captured even without a mail client.
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
+    const subject = `Project inquiry — ${formData.service || "General"} — ${formData.company || formData.name}`;
+    const body = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Company: ${formData.company}`,
+      `Phone: ${formData.phone}`,
+      `Service: ${formData.service}`,
+      "",
+      formData.message,
+    ].join("\n");
+    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setLoading(false);
     setSubmitted(true);
   };
@@ -83,10 +96,17 @@ export default function Contact() {
                   className="text-white text-3xl mb-3"
                   style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.04em" }}
                 >
-                  MESSAGE RECEIVED
+                  ALMOST DONE — PRESS SEND
                 </h3>
-                <p className="text-[#555] text-sm leading-relaxed max-w-sm">
-                  Our engineering team will review your requirement and reach out within 24 hours.
+                <p className="text-[#888] text-sm leading-relaxed max-w-sm">
+                  Your email app has opened with the inquiry pre-filled. Send it and our engineering
+                  team will respond within 24 hours.
+                </p>
+                <p className="text-[#555] text-xs leading-relaxed max-w-sm mt-3">
+                  Nothing opened? Email{" "}
+                  <a href={`mailto:${COMPANY.email}`} className="text-[#E10600] hover:underline">{COMPANY.email}</a>{" "}
+                  or{" "}
+                  <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline">WhatsApp {COMPANY.phoneDisplay}</a>.
                 </p>
                 <button
                   onClick={() => { setSubmitted(false); setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" }); }}
@@ -217,7 +237,7 @@ export default function Contact() {
             {/* Contact cards */}
             <div className="space-y-3">
               <a
-                href="mailto:rudrainnovation.rlbs@gmail.com"
+                href={`mailto:${COMPANY.email}`}
                 className="flex items-start gap-4 p-4 glass border border-white/06 rounded-xl hover:border-[#E10600]/30 transition-all group"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#E10600]/10 border border-[#E10600]/20 flex items-center justify-center text-[#E10600] shrink-0 group-hover:bg-[#E10600]/15 transition-colors">
@@ -225,13 +245,13 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="section-label text-[9px] mb-1">Email Us</div>
-                  <div className="text-white text-sm font-medium">rudrainnovation.rlbs@gmail.com</div>
+                  <div className="text-white text-sm font-medium">{COMPANY.email}</div>
                   <div className="text-[#444] text-xs mt-0.5">For project inquiries & RFQs</div>
                 </div>
               </a>
 
               <a
-                href="https://wa.me/919999999999"
+                href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-4 p-4 glass border border-white/06 rounded-xl hover:border-[#25D366]/30 transition-all group"
@@ -243,7 +263,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="section-label text-[9px] mb-1 text-[#25D366]">WhatsApp</div>
-                  <div className="text-white text-sm font-medium">Quick Consultation</div>
+                  <div className="text-white text-sm font-medium">{COMPANY.phoneDisplay}</div>
                   <div className="text-[#444] text-xs mt-0.5">Chat with our engineers directly</div>
                 </div>
               </a>
@@ -253,9 +273,9 @@ export default function Contact() {
                   <MapPin size={18} />
                 </div>
                 <div>
-                  <div className="section-label text-[9px] mb-1">Location</div>
-                  <div className="text-white text-sm font-medium">India</div>
-                  <div className="text-[#444] text-xs mt-0.5">Serving clients globally</div>
+                  <div className="section-label text-[9px] mb-1">Office</div>
+                  <div className="text-white text-sm font-medium">{ADDRESS_ONE_LINE}</div>
+                  <div className="text-[#444] text-xs mt-0.5">Serving clients across India and abroad</div>
                 </div>
               </div>
             </div>
@@ -284,7 +304,7 @@ export default function Contact() {
             <div>
               <div className="section-label mb-3">We Specialise In</div>
               <div className="flex flex-wrap gap-2">
-                {["Automotive", "Additive Mfg", "Industry 4.0", "AI Vision", "CNC", "Tooling", "Automation"].map((tag) => (
+                {COMPANY.verticals.map((tag) => (
                   <span key={tag} className="text-[10px] font-mono text-[#444] border border-white/06 px-2 py-1 hover:border-[#E10600]/30 hover:text-[#666] transition-all cursor-default">
                     {tag}
                   </span>
