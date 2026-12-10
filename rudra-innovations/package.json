@@ -24,8 +24,8 @@
     "three": "^0.171.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.3",
     "@types/react-dom": "^19",
     "@types/three": "^0.171.0",
     "autoprefixer": "^10.4.21",
