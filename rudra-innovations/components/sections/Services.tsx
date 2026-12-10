@@ -36,8 +36,8 @@ const services = [
     id: "03",
     title: "CAD / CAM / CAE",
     description:
-      "Advanced simulation and analysis — FEA, CFD, topology optimization, and toolpath programming for precision manufacturing.",
-    tags: ["FEA Analysis", "CFD Simulation", "Topology Optimization", "CAM Programming"],
+      "Advanced simulation and analysis — FEA, CFD, topology optimization and die simulation, validated before anything is made.",
+    tags: ["FEA Analysis", "CFD Simulation", "Topology Optimization", "Die Simulation"],
     gradient: "from-[#E10600]/10 to-transparent",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
@@ -49,8 +49,8 @@ const services = [
     id: "04",
     title: "Additive Manufacturing",
     description:
-      "Industrial 3D printing across FDM, SLA, SLS, and Metal AM technologies. Functional prototypes to production-grade parts.",
-    tags: ["FDM / SLA / SLS", "Metal 3D Printing", "Production Parts", "Post-Processing"],
+      "In-house FDM print farm with a 430 × 430 × 480 mm large-format build, plus resin (MSLA) for fine detail. Functional prototypes, fixtures and short-run parts.",
+    tags: ["FDM · large-format", "Resin (MSLA)", "Jigs & Fixtures", "Post-Processing"],
     gradient: "from-[#E10600]/08 to-transparent",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
@@ -62,10 +62,10 @@ const services = [
   },
   {
     id: "05",
-    title: "Tool & Mold Manufacturing",
+    title: "Sheet-Metal Tool & Die",
     description:
-      "Precision tooling design and manufacturing — injection molds, press tools, jigs and fixtures for high-volume production.",
-    tags: ["Injection Molds", "Press Tools", "Jigs & Fixtures", "Tool Design"],
+      "Press tools and dies for sheet-metal parts — strip layout, die design and die structural (DSI) simulation before steel is cut.",
+    tags: ["Press Tools", "Progressive & Compound Dies", "Strip Layout", "Die Simulation (DSI)"],
     gradient: "from-[#E10600]/10 to-transparent",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
@@ -75,21 +75,6 @@ const services = [
   },
   {
     id: "06",
-    title: "CNC Manufacturing",
-    description:
-      "5-axis CNC precision machining for metals, plastics, and composites. Tight tolerances, complex geometries, and quality-certified output.",
-    tags: ["5-Axis CNC", "Precision Machining", "Metal Components", "Quality Control"],
-    gradient: "from-[#E10600]/08 to-transparent",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.07 4.93A10 10 0 012 10a9.95 9.95 0 001.63 5.45M21.49 14.37A10 10 0 0112 22a9.95 9.95 0 01-6.02-2" />
-        <circle cx="12" cy="12" r="10" strokeDasharray="4 2" />
-      </svg>
-    ),
-  },
-  {
-    id: "07",
     title: "Industry 4.0",
     description:
       "Connected factory solutions with real-time OEE monitoring, IoT sensor integration, predictive maintenance, and live production dashboards.",
@@ -104,7 +89,7 @@ const services = [
     ),
   },
   {
-    id: "08",
+    id: "07",
     title: "AI Vision Systems",
     description:
       "Machine vision and AI-powered quality inspection systems for defect detection, dimensional measurement, and production monitoring.",
@@ -118,7 +103,7 @@ const services = [
     ),
   },
   {
-    id: "09",
+    id: "08",
     title: "Machine Monitoring",
     description:
       "Real-time machine utilization tracking, OEE measurement, downtime analysis, and predictive analytics for production floor optimization.",
@@ -131,7 +116,7 @@ const services = [
     ),
   },
   {
-    id: "10",
+    id: "09",
     title: "Automation Systems",
     description:
       "Custom automation solutions integrating robotics, PLC programming, pneumatic systems, and hydraulic automation for manufacturing lines.",

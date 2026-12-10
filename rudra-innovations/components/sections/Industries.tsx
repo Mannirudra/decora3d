@@ -31,7 +31,7 @@ const industries = [
   {
     name: "Industrial Equipment",
     description: "Heavy machinery components, hydraulic systems, pressure vessel design, structural analysis.",
-    capabilities: ["FEA Analysis", "Hydraulic Design", "Structural Engineering", "Custom Machining"],
+    capabilities: ["FEA Analysis", "Hydraulic Design", "Structural Engineering", "Press Tooling"],
     color: "#E10600",
     icon: (
       <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -43,7 +43,7 @@ const industries = [
   {
     name: "Consumer Products",
     description: "Ergonomic product design, injection-molded parts, rapid prototyping, retail-ready aesthetics.",
-    capabilities: ["Industrial Design", "Injection Molding", "Prototyping", "CMF Design"],
+    capabilities: ["Industrial Design", "Design for Moulding", "Prototyping", "CMF Design"],
     color: "#E10600",
     icon: (
       <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">

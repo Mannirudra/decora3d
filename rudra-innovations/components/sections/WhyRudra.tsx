@@ -1,36 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRef } from "react";
-import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import SectionHeader from "@/components/ui/SectionHeader";
-
-const stats = [
-  {
-    value: 1000,
-    suffix: "+",
-    label: "Projects Delivered",
-    description: "Across product design, manufacturing, automation, and Industry 4.0.",
-  },
-  {
-    value: 500,
-    suffix: "+",
-    label: "Prototypes Developed",
-    description: "From concept sketches to functional, test-validated prototypes.",
-  },
-  {
-    value: 50,
-    suffix: "+",
-    label: "Manufacturing Customers",
-    description: "Automotive OEMs, industrial equipment, and consumer product brands.",
-  },
-  {
-    value: 10,
-    suffix: "+",
-    label: "Engineering Domains",
-    description: "Mechanical, electrical, software, AI, and automation expertise.",
-  },
-];
 
 const differentiators = [
   {
@@ -80,8 +51,8 @@ const differentiators = [
     ),
   },
   {
-    title: "Automotive-Grade Quality",
-    desc: "Rigorous dimensional inspection, material certification, and PPAP documentation capability.",
+    title: "ISO 9001 Quality",
+    desc: "ISO 9001 quality system, dimensional inspection to drawing and documented hand-over for every job.",
     icon: (
       <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M9 11l3 3L22 4" />
@@ -100,8 +71,6 @@ const differentiators = [
     ),
   },
 ];
-
-const partners = ["Siemens", "ABB", "Stratasys", "Markforged", "ANSYS", "SolidWorks", "Keyence", "Fanuc"];
 
 export default function WhyRudra() {
   return (
@@ -125,40 +94,13 @@ export default function WhyRudra() {
         <SectionHeader
           label="Why Rudra Innovations"
           title={`ENGINEERING\nEXCELLENCE`}
-          subtitle="Numbers that reflect two decades of solving complex engineering problems."
+          subtitle="What you get when one team owns the design, the tooling, the prototype and the electronics."
           centered
           className="mb-16"
         />
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center group"
-            >
-              <div className="relative inline-block">
-                <div
-                  className="text-white counter-value"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(3rem,7vw,5.5rem)" }}
-                >
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} duration={2200} />
-                </div>
-                {/* Underline accent */}
-                <div className="mt-1 h-0.5 w-0 bg-[#E10600] group-hover:w-full transition-all duration-500 mx-auto" />
-              </div>
-              <h3 className="text-white font-semibold text-sm mt-3 mb-2">{stat.label}</h3>
-              <p className="text-[#444] text-xs leading-relaxed">{stat.description}</p>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Differentiators */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {differentiators.map((d, i) => (
             <motion.div
               key={d.title}
@@ -179,29 +121,6 @@ export default function WhyRudra() {
           ))}
         </div>
 
-        {/* Tech Partners */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <div className="section-label mb-6">Technology Partners & Toolchain</div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {partners.map((p, i) => (
-              <motion.div
-                key={p}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="px-4 py-2 border border-white/08 rounded text-[#333] text-xs font-mono hover:border-[#E10600]/30 hover:text-[#555] transition-all"
-              >
-                {p}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ const STAGES = [
   { id: "01", name: "Concept", detail: "Requirements, feasibility, cost targets" },
   { id: "02", name: "Design", detail: "Parametric CAD · DFM · simulation" },
   { id: "03", name: "Prototype", detail: "Additive build · fit & function testing" },
-  { id: "04", name: "Production", detail: "CNC · tooling · inspection to drawing" },
+  { id: "04", name: "Production", detail: "Tool & die · 3D printing · inspection to drawing" },
 ] as const;
 
 function hasWebGL(): boolean {

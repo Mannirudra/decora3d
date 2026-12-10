@@ -25,9 +25,9 @@ export const QUOTE_SERVICES: QuoteService[] = [
   },
   {
     id: "tooling",
-    title: "Tools & Mould Design",
-    description: "Press tools, injection moulds and die simulation (DSI) for sheet-metal or plastic parts.",
-    prompt: "Part material and thickness, annual volume, press/machine available, tolerance-critical features and deadline.",
+    title: "Sheet-Metal Tool & Die",
+    description: "Press tools and dies for sheet-metal parts, with die structural (DSI) simulation.",
+    prompt: "Part material and thickness, annual volume, press tonnage available, tolerance-critical features and deadline.",
   },
   {
     id: "automotive",

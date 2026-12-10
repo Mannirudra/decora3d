@@ -11,7 +11,7 @@ const services = [
   { name: "Product Design & Dev", href: "/#services" },
   { name: "CAD / CAM / CAE", href: "/#services" },
   { name: "Additive Manufacturing", href: "/#services" },
-  { name: "CNC Manufacturing", href: "/#services" },
+  { name: "Sheet-Metal Tool & Die", href: "/#services" },
   { name: "Industry 4.0", href: "/#industry40" },
   { name: "AI Vision Systems", href: "/#ai-vision" },
   { name: "Automation Systems", href: "/#services" },
@@ -24,7 +24,7 @@ const navLinks = [
   { name: "Capabilities", href: "/#capabilities" },
   { name: "Industries", href: "/#industries" },
   { name: "HydraSense", href: "/#hydrasense" },
-  { name: "About", href: "/#why-rudra" },
+  { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
 ];
 

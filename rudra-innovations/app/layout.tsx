@@ -7,12 +7,13 @@ import { COMPANY } from "@/lib/content/company";
 export const metadata: Metadata = {
   title: "Rudra Innovations | Engineering Possibilities",
   description:
-    "Rudra Innovations — Premium engineering technology company delivering Product Design, CAD/CAM/CAE, Additive Manufacturing, CNC Machining, Industry 4.0, AI Vision Systems, and Automation Solutions.",
+    "Rudra Innovations — Premium engineering technology company delivering Product Design, CAD/CAM/CAE, Additive Manufacturing, Sheet-Metal Tool & Die, Industry 4.0, AI Vision Systems, and Automation Solutions.",
   keywords: [
     "Rudra Innovations",
     "Product Design",
     "Additive Manufacturing",
-    "CNC Machining",
+    "Sheet Metal Tool and Die",
+    "Press Tool Design",
     "Industry 4.0",
     "AI Vision Systems",
     "CAD CAM CAE",
@@ -95,7 +96,7 @@ export default function RootLayout({
                 },
                 {
                   "@type": "Offer",
-                  name: "CNC Machining",
+                  name: "Sheet-Metal Tool & Die",
                 },
                 {
                   "@type": "Offer",

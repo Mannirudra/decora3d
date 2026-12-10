@@ -78,7 +78,7 @@ const steps = [
     name: "MANUFACTURE",
     color: "#E10600",
     description:
-      "Production tooling, CNC machining, injection molding, and assembly with full quality documentation.",
+      "Production tooling, 3D-printed parts, electronics assembly and supplier hand-off with full quality documentation.",
     deliverables: ["Production Parts", "PPAP Documents", "Quality Records"],
     icon: (
       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
