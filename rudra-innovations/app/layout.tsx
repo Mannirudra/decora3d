@@ -39,10 +39,12 @@ export const metadata: Metadata = {
     description:
       "Premium engineering technology company — Product Design, Manufacturing, Automation & Industry 4.0.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  // Set SITE_NOINDEX=1 on staging/preview domains so they don't compete
+  // with rudrainnovations.com in search results.
+  robots:
+    process.env.SITE_NOINDEX === "1"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
 };
 
 export default function RootLayout({
