@@ -8,24 +8,24 @@ import { COMPANY } from "@/lib/content/company";
 import { Menu, X, ChevronDown } from "lucide-react";
 
 const services = [
-  { name: "Product Design & Dev", href: "#services" },
-  { name: "CAD / CAM / CAE", href: "#services" },
-  { name: "Additive Manufacturing", href: "#services" },
-  { name: "CNC Manufacturing", href: "#services" },
-  { name: "Industry 4.0", href: "#industry40" },
-  { name: "AI Vision Systems", href: "#ai-vision" },
-  { name: "Automation Systems", href: "#services" },
-  { name: "HydraSense", href: "#hydrasense" },
+  { name: "Product Design & Dev", href: "/#services" },
+  { name: "CAD / CAM / CAE", href: "/#services" },
+  { name: "Additive Manufacturing", href: "/#services" },
+  { name: "CNC Manufacturing", href: "/#services" },
+  { name: "Industry 4.0", href: "/#industry40" },
+  { name: "AI Vision Systems", href: "/#ai-vision" },
+  { name: "Automation Systems", href: "/#services" },
+  { name: "HydraSense", href: "/#hydrasense" },
 ];
 
 const navLinks = [
-  { name: "Services", href: "#services", hasDropdown: true },
-  { name: "Work", href: "#work" },
-  { name: "Capabilities", href: "#capabilities" },
-  { name: "Industries", href: "#industries" },
-  { name: "HydraSense", href: "#hydrasense" },
-  { name: "About", href: "#why-rudra" },
-  { name: "Contact", href: "#contact" },
+  { name: "Services", href: "/#services", hasDropdown: true },
+  { name: "Work", href: "/#work" },
+  { name: "Capabilities", href: "/#capabilities" },
+  { name: "Industries", href: "/#industries" },
+  { name: "HydraSense", href: "/#hydrasense" },
+  { name: "About", href: "/#why-rudra" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -119,7 +119,7 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <a href="#contact" className="btn-primary text-xs py-2.5 px-5">
+            <a href="/get-a-quote" className="btn-primary text-xs py-2.5 px-5">
               Start Your Project
             </a>
           </div>
@@ -165,7 +165,7 @@ export default function Navbar() {
             ))}
             <div className="mt-8">
               <a
-                href="#contact"
+                href="/get-a-quote"
                 className="btn-primary w-full justify-center"
                 onClick={() => setMobileOpen(false)}
               >

@@ -3,39 +3,44 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
-import { CheckCircle, ArrowRight, Wifi, Shield, Zap, Eye } from "lucide-react";
+import { CheckCircle, ArrowRight, Radar, Shield, Zap, Eye } from "lucide-react";
 
+// Source: Rudra Innovations HydraSense product description.
 const features = [
   {
-    icon: Shield,
-    title: "Collision Prevention",
-    description: "Real-time proximity detection prevents carrier-to-carrier collisions during hydraulic operations.",
+    icon: Eye,
+    title: "Photoelectric Vehicle Detection",
+    description:
+      "Sensors on the upper and lower decks detect vehicle presence throughout loading and unloading.",
   },
   {
-    icon: Eye,
-    title: "Vehicle Detection",
-    description: "Intelligent sensor array detects vehicle presence and positioning for safe hydraulic actuation.",
+    icon: Radar,
+    title: "Proximity Feedback on Cylinder Levers",
+    description: "Proximity sensors on the hydraulic cylinder levers give real-time position feedback to the controller.",
   },
   {
     icon: Zap,
-    title: "Hydraulic Automation",
-    description: "Smart control logic automates hydraulic arm sequencing based on sensor inputs and safety conditions.",
+    title: "Automatic Motor Control",
+    description: "The controller starts and stops the hydraulic motor from sensor inputs — no manual motor switching.",
   },
   {
-    icon: Wifi,
-    title: "IoT Integration",
-    description: "Real-time monitoring, alerts, and remote diagnostics via cloud-connected sensor hub.",
+    icon: Shield,
+    title: "Electrical Protection",
+    description:
+      "Over-current, over-voltage and reverse-polarity protection, plus a one-time programmable self-protection circuit.",
   },
 ];
 
 const specs = [
-  { label: "Response Time", value: "<50ms" },
-  { label: "Detection Range", value: "0.1 – 5m" },
-  { label: "Sensor Accuracy", value: "±2mm" },
-  { label: "Operating Temp", value: "-20°C to 85°C" },
-  { label: "IP Rating", value: "IP67" },
-  { label: "Communication", value: "CAN / IoT" },
+  { label: "Vehicle sensing", value: "Photoelectric · upper & lower deck" },
+  { label: "Cylinder feedback", value: "Proximity sensors on levers" },
+  { label: "Motor control", value: "Automatic start / stop" },
+  { label: "Electrical protection", value: "OCP · OVP · reverse polarity" },
+  { label: "Ingress protection", value: "IP67 (dust & water)" },
+  { label: "Compliance", value: "RoHS" },
 ];
+
+const benefits = ["Safer loading for vehicles and operators", "Less downtime per load cycle", "Built for harsh yard conditions", "Lower maintenance cost"];
 
 export default function HydraSense() {
   const ref = useRef<HTMLDivElement>(null);
@@ -80,7 +85,7 @@ export default function HydraSense() {
             transition={{ delay: 0.2 }}
             className="text-[#666] text-lg mt-3 max-w-xl"
           >
-            Smart hydraulic safety & automation system engineered for automotive car carriers.
+            Hydraulic controller system for car carriers — sensor-guided loading and unloading with automatic motor control, built for safety on every deck.
           </motion.p>
         </div>
 
@@ -162,6 +167,15 @@ export default function HydraSense() {
                 ))}
               </div>
             </motion.div>
+
+            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {benefits.map((b) => (
+                <li key={b} className="flex items-center gap-2 text-xs text-[#888]">
+                  <CheckCircle size={14} className="text-[#E10600] shrink-0" />
+                  {b}
+                </li>
+              ))}
+            </ul>
 
             <motion.div
               initial={{ opacity: 0 }}

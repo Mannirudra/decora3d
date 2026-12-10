@@ -35,7 +35,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         process: "FDM / FFF",
         equipment: "In-house FDM print farm + large-format FDM",
-        envelope: "300 × 300 × 400 mm",
+        envelope: "430 × 430 × 480 mm",
         tolerance: "± 0.2 mm",
         materials: "PLA, PETG, ABS, ASA, Nylon, CF-filled",
         inHouse: true,

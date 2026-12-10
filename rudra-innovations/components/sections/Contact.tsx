@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send, MessageCircle } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { COMPANY, ADDRESS_ONE_LINE } from "@/lib/content/company";
+import { submitRequest } from "@/lib/quote/submit";
 
 const services = [
   "Product Design & Development",
@@ -32,6 +33,7 @@ export default function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [fallback, setFallback] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -41,21 +43,23 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // No backend yet: hand the inquiry to the visitor's email client, pre-filled.
-    // TODO: replace with a server route (e.g. Resend / SMTP) so leads are captured even without a mail client.
     setLoading(true);
-    const subject = `Project inquiry — ${formData.service || "General"} — ${formData.company || formData.name}`;
-    const body = [
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `Company: ${formData.company}`,
-      `Phone: ${formData.phone}`,
-      `Service: ${formData.service}`,
-      "",
-      formData.message,
-    ].join("\n");
-    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const result = await submitRequest({
+      kind: "contact",
+      service: formData.service || "General",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      description: formData.message,
+    });
     setLoading(false);
+    if (result.status === "invalid") return;
+    // Server email not configured → hand over to the visitor's email client
+    if (result.status === "fallback") {
+      setFallback(true);
+      window.location.href = result.mailto;
+    }
     setSubmitted(true);
   };
 
@@ -96,18 +100,21 @@ export default function Contact() {
                   className="text-white text-3xl mb-3"
                   style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.04em" }}
                 >
-                  ALMOST DONE — PRESS SEND
+                  {fallback ? "ALMOST DONE — PRESS SEND" : "MESSAGE RECEIVED"}
                 </h3>
                 <p className="text-[#888] text-sm leading-relaxed max-w-sm">
-                  Your email app has opened with the inquiry pre-filled. Send it and our engineering
-                  team will respond within 24 hours.
+                  {fallback
+                    ? "Your email app has opened with the inquiry pre-filled. Send it and our engineering team will respond within 24 hours."
+                    : "Our engineering team will review your requirement and reply within 24 hours."}
                 </p>
-                <p className="text-[#555] text-xs leading-relaxed max-w-sm mt-3">
-                  Nothing opened? Email{" "}
-                  <a href={`mailto:${COMPANY.email}`} className="text-[#E10600] hover:underline">{COMPANY.email}</a>{" "}
-                  or{" "}
-                  <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline">WhatsApp {COMPANY.phoneDisplay}</a>.
-                </p>
+                {fallback && (
+                  <p className="text-[#555] text-xs leading-relaxed max-w-sm mt-3">
+                    Nothing opened? Email{" "}
+                    <a href={`mailto:${COMPANY.email}`} className="text-[#E10600] hover:underline">{COMPANY.email}</a>{" "}
+                    or{" "}
+                    <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline">WhatsApp {COMPANY.phoneDisplay}</a>.
+                  </p>
+                )}
                 <button
                   onClick={() => { setSubmitted(false); setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" }); }}
                   className="mt-8 btn-secondary text-xs py-2.5 px-5"

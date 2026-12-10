@@ -68,15 +68,16 @@ export const WORK: WorkItem[] = [
     title: "HydraSense — Car-Carrier Deck Control",
     category: "Automotive",
     summary:
-      "Hydraulic deck-control system for car-carrier trailers: pendant units with a deck-position diagram, per-ramp up/down indicators and fault interlocks — designed, wired and assembled in-house.",
+      "Hydraulic controller for car carriers: photoelectric deck sensing, proximity feedback on cylinder levers and automatic motor control — designed, wired and assembled in-house.",
     images: [
       img("hydrasense", 1, "HydraSense control pendants with car-carrier deck diagram", "Control pendants", "cover"),
       img("hydrasense", 2, "HydraSense units being wired at the Rudra electronics bench", "Assembly at our electronics bench", "cover"),
     ],
     facts: [
-      { label: "Scope", value: "Electronics · enclosure · harness" },
-      { label: "Application", value: "Car-carrier hydraulic decks" },
-      { label: "Build", value: "Designed & assembled in-house" },
+      { label: "Sensing", value: "Photoelectric · proximity" },
+      { label: "Control", value: "Automatic motor start/stop" },
+      { label: "Protection", value: "IP67 · OCP/OVP · reverse polarity" },
+      { label: "Compliance", value: "RoHS" },
     ],
     featured: true,
   },

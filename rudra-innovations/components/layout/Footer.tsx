@@ -31,12 +31,12 @@ const industries = [
 ];
 
 const quickLinks = [
-  { name: "About Us", href: "#why-rudra" },
-  { name: "HydraSense", href: "#hydrasense" },
-  { name: "Our Process", href: "#process" },
-  { name: "Work", href: "#work" },
-  { name: "Capabilities", href: "#capabilities" },
-  { name: "Contact", href: "#contact" },
+  { name: "About Us", href: "/#why-rudra" },
+  { name: "HydraSense", href: "/#hydrasense" },
+  { name: "Our Process", href: "/#process" },
+  { name: "Work", href: "/#work" },
+  { name: "Capabilities", href: "/#capabilities" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -64,7 +64,7 @@ export default function Footer() {
               </p>
             </div>
             <div className="flex gap-4 flex-wrap">
-              <a href="#contact" className="btn-primary whitespace-nowrap">
+              <a href="/get-a-quote" className="btn-primary whitespace-nowrap">
                 Start Your Project
               </a>
               <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer"
@@ -141,7 +141,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {services.map((s) => (
                 <li key={s}>
-                  <a href="#services"
+                  <a href="/#services"
                     className="text-[#555] hover:text-white text-sm transition-colors flex items-center gap-2 group">
                     <span className="w-1 h-1 rounded-full bg-[#E10600] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {s}
@@ -157,7 +157,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {industries.map((ind) => (
                 <li key={ind}>
-                  <a href="#industries"
+                  <a href="/#industries"
                     className="text-[#555] hover:text-white text-sm transition-colors flex items-center gap-2 group">
                     <span className="w-1 h-1 rounded-full bg-[#E10600] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {ind}

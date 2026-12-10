@@ -126,7 +126,7 @@ export default function Hero() {
               Product design, prototyping and precision manufacturing — engineered under one roof.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className="btn-primary">
+              <a href="/get-a-quote" className="btn-primary">
                 Start a Project <ArrowRight size={16} />
               </a>
               <a href="#work" className="btn-secondary">
