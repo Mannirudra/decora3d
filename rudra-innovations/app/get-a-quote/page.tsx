@@ -32,7 +32,7 @@ export default function GetAQuotePage() {
           <p className="mt-4 text-white/60 text-lg">Four short steps. Upload models or drawings and get an engineer&apos;s response.</p>
         </header>
 
-        <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
           <QuoteWizard />
 
           <aside className="space-y-4 lg:sticky lg:top-28">

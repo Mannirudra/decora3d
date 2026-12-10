@@ -194,7 +194,7 @@ export default function QuoteWizard() {
   }
 
   return (
-    <div className="border border-white/10 bg-[#0f0f0f]">
+    <div className="min-w-0 border border-white/10 bg-[#0f0f0f]">
       {/* Stepper */}
       <ol className="grid grid-cols-4 border-b border-white/10">
         {STEPS.map((label, i) => (
