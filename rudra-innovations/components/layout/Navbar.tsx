@@ -72,7 +72,7 @@ export default function Navbar() {
                 className="text-[#E10600] text-[0.6rem] tracking-[0.25em] uppercase"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
-                From Concept to Creation
+                Engineering Possibilities
               </div>
             </div>
           </Link>

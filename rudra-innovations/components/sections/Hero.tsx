@@ -115,7 +115,7 @@ export default function Hero() {
           >
             <p className="section-label mb-5 inline-flex items-center gap-2">
               <span className="w-6 h-px bg-[#E10600]" />
-              Rudra Innovations
+              Engineering Possibilities
             </p>
             <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.9] tracking-wide text-white">
               From Concept

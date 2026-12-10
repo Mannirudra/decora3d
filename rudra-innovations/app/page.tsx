@@ -6,7 +6,6 @@ import Industries from "@/components/sections/Industries";
 import HydraSense from "@/components/sections/HydraSense";
 import Industry40 from "@/components/sections/Industry40";
 import AIVision from "@/components/sections/AIVision";
-import Projects from "@/components/sections/Projects";
 import WhyRudra from "@/components/sections/WhyRudra";
 import Process from "@/components/sections/Process";
 import Contact from "@/components/sections/Contact";
@@ -22,7 +21,6 @@ export default function Home() {
       <HydraSense />
       <Industry40 />
       <AIVision />
-      <Projects />
       <WhyRudra />
       <Process />
       <Contact />

@@ -1,101 +1,210 @@
 /**
- * REAL PROJECT GALLERY — single source of truth for the "Work" section.
+ * PROJECT GALLERY — single source of truth for the "Work" section.
  *
- * To add a photo:
- *   1. Put the image in  public/work/  (JPG/WebP, ~2000px wide, < 500 KB).
- *   2. Set `image: "/work/<file-name>.jpg"` on the entry below.
- * Entries without an image render an engineered placeholder panel.
- *
- * Only publish facts you can stand behind (client approval for names/photos,
- * measured results). Leave `result` empty rather than estimating.
+ * Images live in public/work/<slug>/<n>.webp (first image = card cover).
+ * To add a project: create the folder, export images as WebP (~1600px wide),
+ * and add an entry below. Only publish what the client has cleared.
  */
 
-export type WorkCategory =
-  | "Product Design"
-  | "Additive Manufacturing"
-  | "Sheet Metal"
-  | "Tooling"
-  | "CNC"
-  | "Electronics & IoT";
+export const WORK_CATEGORIES = [
+  "Defence",
+  "Automotive",
+  "Industrial Design",
+  "Tooling & Simulation",
+  "Machines & Prototypes",
+] as const;
+
+export type WorkCategory = (typeof WORK_CATEGORIES)[number];
+
+export interface WorkImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** "contain" for CAD renders / boards on white, "cover" for photos */
+  fit?: "contain" | "cover";
+}
 
 export interface WorkItem {
   slug: string;
   title: string;
   category: WorkCategory;
-  /** One line: what was delivered */
   summary: string;
-  /** Public path under /public, e.g. "/work/hydrasense-install.jpg" */
-  image?: string;
-  /** Short key–value facts shown on hover / expanded card */
+  images: WorkImage[];
   facts: { label: string; value: string }[];
-  /** Optional measured outcome, e.g. "Lead time cut from 6 to 2 weeks" */
+  /** Measured outcome only — leave undefined rather than estimate */
   result?: string;
-  /** Span two columns in the grid (use for your strongest 1–2 images) */
+  /** Spans two grid columns */
   featured?: boolean;
 }
 
-// PLACEHOLDER ENTRIES — replace titles/facts with your actual projects.
+const img = (slug: string, n: number, alt: string, caption?: string, fit: WorkImage["fit"] = "contain"): WorkImage => ({
+  src: `/work/${slug}/${n}.webp`,
+  alt,
+  caption,
+  fit,
+});
+
 export const WORK: WorkItem[] = [
   {
-    slug: "hydrasense-install",
-    title: "HydraSense — Press Safety Retrofit",
-    category: "Electronics & IoT",
-    summary: "Hydraulic press safety and monitoring system, designed and installed in-house.",
+    slug: "antidrone-jammer",
+    title: "Anti-Drone RF Jammer Enclosure",
+    category: "Defence",
+    summary:
+      "Ruggedised enclosure for a handheld counter-UAV jamming system: RF-transparent glass-fibre radome, aluminium structure and printed sub-components.",
+    images: [
+      img("antidrone-jammer", 1, "Anti-drone jammer enclosure — CAD render", "Radome and housing — surface/loft modelled"),
+      img("antidrone-jammer", 2, "Anti-drone jammer — exploded assembly", "Exploded assembly, 14 ballooned components"),
+    ],
     facts: [
-      { label: "Scope", value: "Design · Electronics · Install" },
-      { label: "Platform", value: "Embedded + IIoT" },
+      { label: "Modelling", value: "Surface & loft · SolidWorks" },
+      { label: "Materials", value: "GFRP epoxy · PETG · PU · AA6082" },
+      { label: "Manufacture", value: "3D printing · CNC · fibre reinforcement" },
+      { label: "Drawings", value: "Full GD&T" },
     ],
     featured: true,
   },
   {
-    slug: "sheet-metal-enclosure",
-    title: "Sheet Metal Enclosure",
-    category: "Sheet Metal",
-    summary: "Flat-pattern development, bend sequencing and tool design for a production enclosure.",
+    slug: "press-tool-dsi",
+    title: "Press Tool Die Structural Analysis",
+    category: "Tooling & Simulation",
+    summary:
+      "Die structural integrity (DSI) FEA of the upper die and punch under forming load — validating rib layout and deflection before tool steel is cut.",
+    images: [
+      img("press-tool-dsi", 1, "Punch DSI — total displacement plot", "Punch — total displacement"),
+      img("press-tool-dsi", 2, "Upper die DSI — von Mises stress plot", "Solid upper die — von Mises stress"),
+      img("press-tool-dsi", 3, "Upper die DSI — displacement plot", "Solid upper die — total displacement"),
+      img("press-tool-dsi", 4, "Punch DSI — von Mises stress plot", "Punch — von Mises stress"),
+    ],
     facts: [
-      { label: "Process", value: "Laser · Bending · Welding" },
-      { label: "Material", value: "CRCA / SS" },
+      { label: "Analysis", value: "Von Mises stress · displacement" },
+      { label: "Components", value: "Upper die · punch" },
+      { label: "Peak stress", value: "369 MPa (punch)" },
+      { label: "Max deflection", value: "0.73 mm (punch)" },
     ],
   },
   {
-    slug: "injection-mould-tool",
-    title: "Injection Mould Tool",
-    category: "Tooling",
-    summary: "Mould design and DFM review for a moulded plastic housing.",
+    slug: "hydraulic-power-unit",
+    title: "Battery-Electric Hydraulic Power Unit",
+    category: "Machines & Prototypes",
+    summary:
+      "Portable trolley-mounted hydraulic power pack: DC motor-pump, directional control valve, pressure monitoring and an emergency-stop control box.",
+    images: [img("hydraulic-power-unit", 1, "Trolley-mounted battery-electric hydraulic power unit")],
     facts: [
-      { label: "Process", value: "Mould design · Flow analysis" },
-      { label: "Material", value: "PP / ABS" },
+      { label: "Drive", value: "Battery · DC motor-pump" },
+      { label: "Controls", value: "DCV · pressure gauge · E-stop" },
+      { label: "Build", value: "Fabricated frame · field-ready" },
     ],
   },
   {
-    slug: "functional-prototype",
-    title: "Functional Prototype",
-    category: "Additive Manufacturing",
-    summary: "Print-ready redesign and functional prototype for fit and assembly validation.",
+    slug: "field-prototype",
+    title: "Rugged Field Device Prototype",
+    category: "Machines & Prototypes",
+    summary:
+      "Functional prototype with integrated electronics, antenna and servo-actuated mechanism — printed, assembled and trialled in-house.",
+    images: [
+      img("field-prototype", 1, "Functional field device prototype — side view", undefined, "cover"),
+      img("field-prototype", 2, "Functional field device prototype — servo mechanism", undefined, "cover"),
+    ],
     facts: [
-      { label: "Process", value: "FDM / Resin" },
-      { label: "Material", value: "PETG · ABS · Nylon" },
+      { label: "Process", value: "FDM printing · assembly" },
+      { label: "Integration", value: "Electronics · RF · actuation" },
+    ],
+  },
+  {
+    slug: "ev-scooter-platform",
+    title: "Vehicle Chassis & Body Assemblies",
+    category: "Automotive",
+    summary:
+      "Full-vehicle CAD for an electric scooter — tubular chassis, head assembly, body panels and seating — plus a tractor seat assembly.",
+    images: [
+      img("ev-scooter-platform", 1, "Electric scooter full-vehicle CAD assembly", "Full-vehicle assembly"),
+      img("ev-scooter-platform", 2, "Scooter tubular chassis assembly", "Chassis assembly"),
+      img("ev-scooter-platform", 3, "Electric scooter head assembly", "Head assembly"),
+      img("ev-scooter-platform", 4, "Tractor seat assembly", "Tractor seat assembly"),
+    ],
+    facts: [
+      { label: "Scope", value: "Chassis · head · body · seating" },
+      { label: "Output", value: "3D assemblies for manufacture" },
     ],
     featured: true,
   },
   {
-    slug: "cnc-fixture",
-    title: "Machined Fixture",
-    category: "CNC",
-    summary: "Workholding fixture designed and machined for repeatable production setup.",
+    slug: "infotainment-fascia",
+    title: "Infotainment Fascia Frames",
+    category: "Automotive",
+    summary:
+      "Moulded fascia frames that adapt large-screen head units to OEM dashboards — designed for injection moulding across multiple vehicle fitments.",
+    images: [
+      img("infotainment-fascia", 1, "Infotainment fascia frame render"),
+      img("infotainment-fascia", 2, "Infotainment fascia frame with round vent cut-outs"),
+      img("infotainment-fascia", 3, "Infotainment fascia frame — rectangular"),
+      img("infotainment-fascia", 4, "Infotainment fascia frame — grey variant"),
+      img("infotainment-fascia", 5, "Infotainment fascia frame — wide variant"),
+      img("infotainment-fascia", 6, "Infotainment fascia frame — rear clips"),
+    ],
     facts: [
-      { label: "Process", value: "CNC milling" },
-      { label: "Material", value: "Al 6061 / EN8" },
+      { label: "Process", value: "Injection moulding" },
+      { label: "Variants", value: "6 vehicle fitments" },
     ],
   },
   {
-    slug: "product-concept",
-    title: "Consumer Product Concept",
-    category: "Product Design",
-    summary: "Industrial design through engineering CAD and prototype for a new product.",
-    facts: [
-      { label: "Scope", value: "ID · CAD · Prototype" },
-      { label: "Tools", value: "FreeCAD · Rendering" },
+    slug: "ev-mirror",
+    title: "EV Rear-View Mirror",
+    category: "Industrial Design",
+    summary:
+      "Sketch-to-render mirror housing mixing soft and sharp surfaces for an EV design language, with a removable centre reflector and a hidden rod groove.",
+    images: [
+      img("ev-mirror", 1, "EV rear-view mirror — final render", "Final render"),
+      img("ev-mirror", 2, "EV rear-view mirror — concept sketches", "Concept sketches"),
+      img("ev-mirror", 3, "EV rear-view mirror — red variant with callouts", "Feature callouts"),
+      img("ev-mirror", 4, "EV rear-view mirror — black variant with callouts", "Colour variant"),
     ],
+    facts: [
+      { label: "Scope", value: "Sketching · surfacing · rendering" },
+      { label: "Features", value: "Removable reflector · hidden mount" },
+    ],
+    featured: true,
+  },
+  {
+    slug: "ev-charger",
+    title: "EV Charger — Cabinet & Kiosk",
+    category: "Industrial Design",
+    summary:
+      "Charging-station kiosk concepts with ergonomic soft-edged forms, alongside engineered charger cabinet assemblies.",
+    images: [
+      img("ev-charger", 2, "EV charging kiosk concept board", "Concept board"),
+      img("ev-charger", 3, "EV charging station sketches", "Station sketches"),
+      img("ev-charger", 1, "EV charger cabinet assemblies", "Cabinet assemblies"),
+    ],
+    facts: [
+      { label: "Scope", value: "Concept · ergonomics · cabinet CAD" },
+    ],
+  },
+  {
+    slug: "auto-accessories",
+    title: "Wheel Covers & Floor Mats",
+    category: "Automotive",
+    summary: "Styled wheel covers and vehicle-specific moulded floor mats, developed for production tooling.",
+    images: [
+      img("auto-accessories", 1, "Wheel cover with blue accents"),
+      img("auto-accessories", 2, "Black wheel cover"),
+      img("auto-accessories", 3, "Silver wheel cover"),
+      img("auto-accessories", 4, "Moulded floor mat set"),
+      img("auto-accessories", 5, "Moulded floor mat set — alternate"),
+    ],
+    facts: [{ label: "Process", value: "Moulded · production tooling" }],
+  },
+  {
+    slug: "vehicle-concepts",
+    title: "Three-Wheeler & Motorcycle Concepts",
+    category: "Industrial Design",
+    summary: "Hand-sketched form exploration for an electric three-wheeler and a motorcycle — where every product starts.",
+    images: [
+      img("vehicle-concepts", 1, "Three-wheeler front concept sketches"),
+      img("vehicle-concepts", 2, "Motorcycle side concept sketch"),
+      img("vehicle-concepts", 3, "Three-wheeler perspective sketch"),
+      img("vehicle-concepts", 4, "Motorcycle concept sketch — alternate"),
+    ],
+    facts: [{ label: "Scope", value: "Ideation · form exploration" }],
   },
 ];

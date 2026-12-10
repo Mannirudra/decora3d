@@ -4,7 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Rudra Innovations | From Concept to Creation",
+  title: "Rudra Innovations | Engineering Possibilities",
   description:
     "Rudra Innovations — Premium engineering technology company delivering Product Design, CAD/CAM/CAE, Additive Manufacturing, CNC Machining, Industry 4.0, AI Vision Systems, and Automation Solutions.",
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rudra Innovations" }],
   openGraph: {
-    title: "Rudra Innovations | From Concept to Creation",
+    title: "Rudra Innovations | Engineering Possibilities",
     description:
       "Premium engineering technology company — Product Design, Manufacturing, Automation & Industry 4.0 Solutions.",
     url: "https://www.rudrainnovations.com",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rudra Innovations | From Concept to Creation",
+    title: "Rudra Innovations | Engineering Possibilities",
     description:
       "Premium engineering technology company — Product Design, Manufacturing, Automation & Industry 4.0.",
   },

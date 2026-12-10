@@ -56,7 +56,7 @@ export default function Footer() {
                 className="text-[clamp(2rem,5vw,3.5rem)] text-white leading-none"
                 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.04em" }}
               >
-                FROM CONCEPT TO CREATION
+                ENGINEERING POSSIBILITIES
               </h2>
               <p className="text-[#666] mt-2 text-sm">
                 Let&apos;s transform your engineering challenge into reality.

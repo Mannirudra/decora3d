@@ -96,14 +96,44 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   },
   {
     id: "tooling",
-    name: "Tooling",
+    name: "Tooling & Simulation",
     items: [
+      {
+        process: "Press Tool Design",
+        equipment: "Die design + die structural integrity (DSI) FEA",
+        envelope: "Upper die · punch · lower die",
+        tolerance: "Per part drawing",
+        materials: "Per tool specification",
+        inHouse: true,
+      },
       {
         process: "Injection Mould Design",
         equipment: "CAD + flow analysis",
         envelope: "Single & multi-cavity tools",
         tolerance: "Per part drawing",
         materials: "P20, H13, NAK80 tool steels",
+        inHouse: true,
+      },
+    ],
+  },
+  {
+    id: "design",
+    name: "Design",
+    items: [
+      {
+        process: "Industrial Design",
+        equipment: "Hand sketching · surfacing · rendering",
+        envelope: "Vehicles, accessories, enclosures",
+        tolerance: "—",
+        materials: "Plastics, composites, sheet metal",
+        inHouse: true,
+      },
+      {
+        process: "Mechanical Design",
+        equipment: "SolidWorks surface & solid modelling",
+        envelope: "Full-vehicle assemblies",
+        tolerance: "GD&T on all drawings",
+        materials: "GFRP, PETG, PU, AA6082, steels",
         inHouse: true,
       },
     ],
@@ -126,12 +156,13 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
 
 /** Short engineering-stack strip shown above the table */
 export const ENGINEERING_STACK = [
-  "FreeCAD",
-  "OpenCascade",
-  "Python automation",
-  "FEA / CFD",
+  "Industrial sketching",
+  "SolidWorks",
+  "Surface modelling",
+  "GD&T",
+  "Die structural FEA",
   "Mould-flow",
-  "CAM",
-  "IIoT dashboards",
-  "AI vision",
+  "3D printing",
+  "CNC",
+  "Embedded & IoT",
 ];
