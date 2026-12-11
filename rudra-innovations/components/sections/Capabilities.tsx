@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Image from "next/image";
-import { CAPABILITY_GROUPS, ENGINEERING_STACK, LAB_PHOTOS } from "@/lib/content/capabilities";
+import { CAPABILITY_GROUPS, ENGINEERING_STACK, LAB_PHOTOS, TOOLROOM_PHOTOS } from "@/lib/content/capabilities";
 
 const COLUMNS = ["Process", "Equipment", "Envelope", "Tolerance", "Materials"] as const;
 
@@ -44,6 +44,30 @@ export default function Capabilities() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
               <figcaption className="absolute bottom-3 left-3 right-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white">
                 <span className="w-4 h-px bg-[#E10600]" />
+                {photo.caption}
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+
+        {/* Tool room */}
+        <div className="section-label mb-4 inline-flex items-center gap-2">
+          <span className="w-6 h-px bg-[#E10600]" />
+          Tool room
+        </div>
+        <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 mb-12">
+          {TOOLROOM_PHOTOS.map((photo, i) => (
+            <motion.figure
+              key={photo.src}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              className="relative aspect-[3/4] overflow-hidden border border-white/10 bg-[#141414]"
+            >
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 140px, 33vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-2 left-2 right-2 font-mono text-[9px] uppercase tracking-widest text-white">
                 {photo.caption}
               </figcaption>
             </motion.figure>

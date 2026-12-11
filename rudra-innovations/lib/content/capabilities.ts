@@ -4,7 +4,7 @@
  *
  * Only processes Rudra actually offers are listed (no CNC machining or
  * sheet-metal fabrication services). Tool-room machines are used to build our
- * own tools, dies and moulds. ⚠ Machine envelopes / tolerances not yet supplied.
+ * own tools, dies and moulds. Machine list from the factory equipment sheet.
  */
 
 export interface Capability {
@@ -75,35 +75,59 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     name: "Tool Room",
     items: [
       {
-        process: "Wire-cut EDM",
-        equipment: "Wire-cut machine",
-        envelope: "—",
+        process: "CNC vertical machining",
+        equipment: "3 × VMC — Haas, Kaizen's, Zico",
+        envelope: "Tables 700 × 350 · 1000 × 600 · 1200 × 700 mm",
         tolerance: "—",
-        materials: "Hardened tool steels, punches, die inserts",
+        materials: "Die plates, mould cores & cavities, electrodes",
         inHouse: true,
       },
       {
         process: "Milling",
-        equipment: "Milling machine",
-        envelope: "—",
+        equipment: "Milling machine — Precicut",
+        envelope: "Table 1200 × 350 mm",
         tolerance: "—",
-        materials: "Die plates, mould bases, holders",
+        materials: "Die sets, mould bases, holders",
+        inHouse: true,
+      },
+      {
+        process: "EDM",
+        equipment: "EDM — Parul",
+        envelope: "Table 350 × 200 mm",
+        tolerance: "—",
+        materials: "Hardened inserts, mould details",
         inHouse: true,
       },
       {
         process: "Surface grinding",
-        equipment: "2 × surface grinders",
-        envelope: "—",
+        equipment: "Surface grinder — Ramana",
+        envelope: "Table 500 × 300 mm",
         tolerance: "—",
         materials: "Die plates, punches, inserts",
         inHouse: true,
       },
       {
-        process: "Turning",
-        equipment: "Lathe",
-        envelope: "—",
+        process: "Radial drilling",
+        equipment: "Radial drill — P'Parmar",
+        envelope: "500 × 500 mm",
         tolerance: "—",
-        materials: "Pillars, bushes, guide components",
+        materials: "Die sets, mould plates",
+        inHouse: true,
+      },
+      {
+        process: "Mould tryout & short runs",
+        equipment: "Vertical injection moulding machine — Supermax, 35 T",
+        envelope: "Platen 350 × 350 × 350 mm · 90 g shot",
+        tolerance: "—",
+        materials: "Thermoplastics, insert moulding",
+        inHouse: true,
+      },
+      {
+        process: "Inspection",
+        equipment: "Surface table — Luthra",
+        envelope: "1000 × 500 × 150 mm",
+        tolerance: "—",
+        materials: "Tool & part layout and inspection",
         inHouse: true,
       },
     ],
@@ -161,6 +185,19 @@ export const LAB_PHOTOS: LabPhoto[] = [
   { src: "/lab/studio.webp", alt: "Rudra Innovations studio wall with red brand wall and mural", caption: "Studio · Gurgaon" },
 ];
 
+/** Tool-room machines (photos from the factory equipment sheet — low resolution) */
+export const TOOLROOM_PHOTOS: LabPhoto[] = [
+  { src: "/toolroom/vmc-1.webp", alt: "Vertical machining centre in the Rudra tool room", caption: "VMC" },
+  { src: "/toolroom/vmc-2.webp", alt: "Kaizen's vertical machining centre", caption: "VMC" },
+  { src: "/toolroom/vmc-3.webp", alt: "Vertical machining centre", caption: "VMC" },
+  { src: "/toolroom/milling.webp", alt: "Milling machine", caption: "Milling" },
+  { src: "/toolroom/edm.webp", alt: "EDM machine", caption: "EDM" },
+  { src: "/toolroom/surface-grinder.webp", alt: "Surface grinder", caption: "Surface grinder" },
+  { src: "/toolroom/radial-drill.webp", alt: "Radial drill machine", caption: "Radial drill" },
+  { src: "/toolroom/vertical-injection-moulding.webp", alt: "35 tonne vertical injection moulding machine", caption: "Moulding 35 T" },
+  { src: "/toolroom/surface-table.webp", alt: "Inspection surface table with height gauge", caption: "Surface table" },
+];
+
 export const ENGINEERING_STACK = [
   "Industrial sketching",
   "SolidWorks",
@@ -170,6 +207,6 @@ export const ENGINEERING_STACK = [
   "3D printing",
   "Press tools & dies",
   "Injection moulds",
-  "Wire-cut · milling · grinding",
+  "VMC · EDM · grinding",
   "Embedded & IoT",
 ];

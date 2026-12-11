@@ -33,7 +33,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: "Then",
     title: "From prints to products",
-    body: "Customers came back with bigger problems: full product design, sheet-metal press tools and injection moulds, and control electronics for hydraulic equipment. We set up our own tool room — wire-cut, milling, surface grinding and turning — to build those tools ourselves.",
+    body: "Customers came back with bigger problems: full product design, sheet-metal press tools and injection moulds, and control electronics for hydraulic equipment. We set up our own tool room — three VMCs, milling, EDM, surface grinding, radial drilling and a 35-tonne moulding machine for tryouts — to build those tools ourselves.",
   },
   {
     year: "2023",
