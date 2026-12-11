@@ -52,7 +52,7 @@ export const WORK: WorkItem[] = [
     summary:
       "Ruggedised enclosure for a handheld counter-UAV jamming system: RF-transparent glass-fibre radome, aluminium structure and printed sub-components.",
     images: [
-      img("antidrone-jammer", 2, "Anti-drone jammer — exploded assembly", "Exploded assembly, 14 ballooned components"),
+      { src: "/work/antidrone-jammer/exploded.webp", alt: "Anti-drone jammer — labelled exploded assembly of 14 components: RF antenna housing, amplifier, antenna array, waveguide, battery, PDU, chassis, EMI shield, covers, ECU, comms and GNSS modules", caption: "Exploded assembly — 14 components (illustration)", fit: "contain" },
       img("antidrone-jammer", 1, "Anti-drone jammer enclosure — CAD render", "Radome and housing — surface/loft modelled"),
     ],
     facts: [
