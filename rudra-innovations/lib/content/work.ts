@@ -56,7 +56,7 @@ export const WORK: WorkItem[] = [
       img("antidrone-jammer", 2, "Anti-drone jammer — exploded assembly", "Exploded assembly, 14 ballooned components"),
     ],
     facts: [
-      { label: "Modelling", value: "Surface & loft · SolidWorks" },
+      { label: "Modelling", value: "Advanced surfacing & solid modelling" },
       { label: "Materials", value: "GFRP epoxy · PETG · PU · AA6082" },
       { label: "Manufacture", value: "3D printing · CNC · fibre reinforcement" },
       { label: "Drawings", value: "Full GD&T" },
@@ -92,6 +92,8 @@ export const WORK: WorkItem[] = [
       img("press-tool-dsi", 2, "Upper die DSI — von Mises stress plot", "Solid upper die — von Mises stress"),
       img("press-tool-dsi", 3, "Upper die DSI — displacement plot", "Solid upper die — total displacement"),
       img("press-tool-dsi", 4, "Punch DSI — von Mises stress plot", "Punch — von Mises stress"),
+      img("press-tool-dsi", 5, "Punch DSI — von Mises stress, underside view", "Punch underside — von Mises stress"),
+      img("press-tool-dsi", 6, "Punch DSI — von Mises stress, ribbed side view", "Punch ribs — von Mises stress"),
     ],
     facts: [
       { label: "Analysis", value: "Von Mises stress · displacement" },
@@ -176,13 +178,14 @@ export const WORK: WorkItem[] = [
     summary:
       "Sketch-to-render mirror housing mixing soft and sharp surfaces for an EV design language, with a removable centre reflector and a hidden rod groove.",
     images: [
+      { src: "/work/ev-mirror/process.webp", alt: "EV rear-view mirror from pencil sketch to 2D render to 3D model", caption: "Sketch → 2D render → 3D model", fit: "contain" },
       img("ev-mirror", 1, "EV rear-view mirror — final render", "Final render"),
       img("ev-mirror", 2, "EV rear-view mirror — concept sketches", "Concept sketches"),
       img("ev-mirror", 3, "EV rear-view mirror — red variant with callouts", "Feature callouts"),
       img("ev-mirror", 4, "EV rear-view mirror — black variant with callouts", "Colour variant"),
     ],
     facts: [
-      { label: "Scope", value: "Sketching · surfacing · rendering" },
+      { label: "Process", value: "Sketch → 2D render → 3D model" },
       { label: "Features", value: "Removable reflector · hidden mount" },
     ],
     featured: true,

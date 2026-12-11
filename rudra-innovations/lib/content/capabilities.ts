@@ -146,10 +146,18 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       },
       {
         process: "Mechanical Design",
-        equipment: "SolidWorks surface & solid modelling",
+        equipment: "Advanced surfacing & solid modelling",
         envelope: "Full-vehicle assemblies",
         tolerance: "GD&T on all drawings",
         materials: "GFRP, PETG, PU, AA6082, steels",
+        inHouse: true,
+      },
+      {
+        process: "Reverse Engineering",
+        equipment: "Physical part → measured and rebuilt as editable CAD",
+        envelope: "Components, housings, legacy spares",
+        tolerance: "Per measurement method",
+        materials: "Any",
         inHouse: true,
       },
     ],
@@ -200,8 +208,9 @@ export const TOOLROOM_PHOTOS: LabPhoto[] = [
 
 export const ENGINEERING_STACK = [
   "Industrial sketching",
-  "SolidWorks",
-  "Surface modelling",
+  "Advanced surfacing",
+  "Solid modelling",
+  "Reverse engineering",
   "GD&T",
   "Die structural FEA",
   "3D printing",

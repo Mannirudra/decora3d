@@ -32,7 +32,7 @@ function CertificateViewer({ item, onClose }: { item: Recognition; onClose: () =
     >
       <figure className="relative max-h-full max-w-3xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
         <div className="relative w-full h-[75vh]">
-          <Image src={item.src} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 768px" className="object-contain" />
+          <Image quality={90} src={item.src} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 768px" className="object-contain" />
         </div>
         <figcaption className="mt-4 text-center">
           <div className="text-white font-semibold">{item.title}</div>
@@ -137,6 +137,7 @@ export default function About() {
             >
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#141414] border border-white/[0.06] group-hover:border-[#E10600]/40 transition-colors">
                 <Image
+                  quality={90}
                   src={r.src}
                   alt={r.alt}
                   fill

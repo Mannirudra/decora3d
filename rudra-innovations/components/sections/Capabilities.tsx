@@ -35,6 +35,7 @@ export default function Capabilities() {
               className="group relative aspect-[4/5] overflow-hidden border border-white/10"
             >
               <Image
+                quality={90}
                 src={photo.src}
                 alt={photo.alt}
                 fill
@@ -65,7 +66,7 @@ export default function Capabilities() {
               transition={{ duration: 0.4, delay: i * 0.04 }}
               className="relative aspect-[3/4] overflow-hidden border border-white/10 bg-[#141414]"
             >
-              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 140px, 33vw" className="object-cover" />
+              <Image quality={90} src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 140px, 33vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
               <figcaption className="absolute bottom-2 left-2 right-2 font-mono text-[9px] uppercase tracking-widest text-white">
                 {photo.caption}

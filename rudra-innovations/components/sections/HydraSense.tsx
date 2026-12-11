@@ -104,6 +104,7 @@ export default function HydraSense() {
               <div className="absolute -inset-6 rounded-3xl bg-[#E10600] opacity-[0.06] blur-3xl pointer-events-none" />
               <div className="relative overflow-hidden border border-[#E10600]/25 bg-[#111] red-glow-sm">
                 <Image
+                  quality={90}
                   src="/work/hydrasense/1.webp"
                   alt="HydraSense deck control pendants for a car-carrier trailer, with deck-position diagram and indicators"
                   width={1231}

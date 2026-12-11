@@ -31,6 +31,7 @@ function WorkCard({ item, onOpen }: { item: WorkItem; onOpen: () => void }) {
       >
         <div className={`relative h-[260px] lg:h-[300px] overflow-hidden ${isPhoto ? "bg-[#1a1a1a]" : "bg-[#F3F3F3]"}`}>
           <Image
+            quality={90}
             src={cover.src}
             alt={cover.alt}
             fill
@@ -118,7 +119,7 @@ function Lightbox({ item, onClose }: { item: WorkItem; onClose: () => void }) {
             transition={{ duration: 0.25 }}
             className={`absolute inset-0 ${image.fit === "cover" ? "" : "bg-[#F3F3F3]"}`}
           >
-            <Image src={image.src} alt={image.alt} fill sizes="90vw" className="object-contain p-2 lg:p-6" priority />
+            <Image quality={90} src={image.src} alt={image.alt} fill sizes="90vw" className="object-contain p-2 lg:p-6" priority />
           </motion.div>
         </AnimatePresence>
         {n > 1 && (

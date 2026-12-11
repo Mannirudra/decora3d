@@ -1,13 +1,14 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const defects = [
-  { x: 23, y: 35, type: "Surface Crack", severity: "critical", conf: 98.2 },
-  { x: 67, y: 52, type: "Void", severity: "warn", conf: 94.7 },
-  { x: 45, y: 71, type: "Burr", severity: "minor", conf: 89.1 },
+  { x: 34, y: 30, type: "Tooth chip", severity: "critical", conf: 98.2 },
+  { x: 66, y: 49, type: "Bore ovality", severity: "warn", conf: 94.7 },
+  { x: 41, y: 74, type: "Edge burr", severity: "minor", conf: 89.1 },
 ];
 
 const metrics = [
@@ -92,7 +93,7 @@ export default function AIVision() {
                   <div className="status-dot" />
                   <span className="font-mono text-[10px] text-[#555]">CAMERA_01 · LIVE INSPECTION</span>
                 </div>
-                <span className="font-mono text-[10px] text-[#333]">240 fps</span>
+                <span className="font-mono text-[10px] text-[#555]">DEMO · ILLUSTRATIVE</span>
               </div>
 
               {/* Camera feed area */}
@@ -108,21 +109,15 @@ export default function AIVision() {
                   style={{ boxShadow: "0 0 12px rgba(0,255,136,0.6)" }}
                 />
 
-                {/* Part silhouette */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 200 120" className="w-48 text-white/15" fill="none" stroke="currentColor" strokeWidth="1">
-                    {/* Engine block silhouette */}
-                    <rect x="20" y="20" width="160" height="80" rx="4" />
-                    <rect x="35" y="35" width="40" height="50" rx="2" />
-                    <rect x="85" y="35" width="40" height="50" rx="2" />
-                    <rect x="135" y="35" width="30" height="50" rx="2" />
-                    <circle cx="55" cy="60" r="12" />
-                    <circle cx="105" cy="60" r="12" />
-                    <circle cx="150" cy="60" r="8" />
-                    <line x1="20" y1="20" x2="20" y2="100" />
-                    <line x1="180" y1="20" x2="180" y2="100" />
-                  </svg>
-                </div>
+                {/* Inspected part (rendered from our own 3D model) */}
+                <Image
+                  src="/vision/inspection-part.webp"
+                  alt="Machined gear flange under camera inspection"
+                  fill
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  quality={90}
+                  className="object-contain p-4 grayscale-[30%] contrast-110"
+                />
 
                 {/* Defect markers */}
                 {defects.map((defect, i) => (

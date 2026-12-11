@@ -46,6 +46,11 @@ export const MILESTONES: Milestone[] = [
     body: "Co-developed a Doppler-radar anti-collision device for gun-towing vehicles.",
   },
   {
+    year: "2025–26",
+    title: "Recognised for leadership in manufacturing",
+    body: "Super Achiever Award (2025) and the award for Outstanding Contribution to the Electrical, Electronics & Engineering industry (2026), World Manufacturing Congress & Awards, Mumbai.",
+  },
+  {
     year: "Today",
     title: "200+ projects, 50+ customers",
     body: "ISO 9001 certified, with an engineering studio, print farm and tool room — taking products from concept to production.",
@@ -64,8 +69,8 @@ export interface Recognition {
 export const RECOGNITION: Recognition[] = [
   {
     src: "/recognition/wmca-2026-e3-contribution.webp",
-    alt: "Certificate: Award for Outstanding Contribution to the E3 Industry, World Manufacturing Congress & Awards 2026",
-    title: "Outstanding Contribution to the E³ Industry",
+    alt: "Certificate: Award for Outstanding Contribution to the Engineering, Electronics & Electricals (E3) Industry, World Manufacturing Congress & Awards 2026",
+    title: "Outstanding Contribution to the Electrical, Electronics & Engineering (E³) Industry",
     issuer: "World Manufacturing Congress & Awards",
     date: "Feb 2026 · Mumbai",
     recipient: "Manish Saini, Managing Director",
