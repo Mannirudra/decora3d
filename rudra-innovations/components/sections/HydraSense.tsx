@@ -1,9 +1,9 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { CheckCircle, ArrowRight, Radar, Shield, Zap, Eye } from "lucide-react";
+import { CheckCircle, ArrowRight, Radar, Shield, Zap, Eye, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Source: Rudra Innovations HydraSense product description.
 const features = [
@@ -24,6 +24,11 @@ const features = [
     description: "The controller starts and stops the hydraulic motor from sensor inputs — no manual motor switching.",
   },
   {
+    icon: CheckCircle,
+    title: "Per-Deck Control & Emergency Stop",
+    description: "A dedicated push-button box for each deck, laid out like the ramp, with an emergency stop and fault indication.",
+  },
+  {
     icon: Shield,
     title: "Electrical Protection",
     description:
@@ -41,6 +46,104 @@ const specs = [
 ];
 
 const benefits = ["Safer loading for vehicles and operators", "Less downtime per load cycle", "Built for harsh yard conditions", "Lower maintenance cost"];
+
+// Owner-supplied product slides (text is baked into the images, so it is repeated in alt).
+const slides = [
+  {
+    src: "/hydrasense/smart-deck-control.webp",
+    alt: "Smart Deck Control System — collision-safe deck automation. Sensor-guided hydraulic control for multi-level car carriers that protects every roof, hood and bonnet. Proximity collision sensing, emergency stop, per-deck control.",
+  },
+  {
+    src: "/hydrasense/safety-automation.webp",
+    alt: "Built-in safety and automation: proximity collision sensing halts the deck before contact; automated hydraulic decks replace manual lever operation; emergency stop and fault alert; per-deck push-button up/down control for every ramp.",
+  },
+  {
+    src: "/hydrasense/per-deck-control.webp",
+    alt: "Independent per-deck control: a dedicated control box for every deck, with push-buttons mapped to the exact ramp layout. Up/down per ramp, status-lit buttons.",
+  },
+  {
+    src: "/hydrasense/8-car-carrier.webp",
+    alt: "Engineered for 8-car carriers: multi-ramp deck handling built around the trailer for loading eight vehicles with safety margins.",
+  },
+  {
+    src: "/hydrasense/field-proven.webp",
+    alt: "Field proven: Rudra deck-control systems running on working auto-logistics carriers, ruggedised for daily load-and-go operation.",
+  },
+];
+
+const SLIDE_MS = 6000;
+
+function SlideShow() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const go = useCallback((n: number) => setI((n + slides.length) % slides.length), []);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => go(i + 1), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [i, paused, go]);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      aria-roledescription="carousel"
+      aria-label="HydraSense product overview"
+    >
+      <div className="relative aspect-[8/5] overflow-hidden border border-[#E10600]/25 bg-[#111]">
+        {slides.map((s, n) => (
+          <div
+            key={s.src}
+            className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"}`}
+            aria-hidden={n !== i}
+          >
+            <Image
+              quality={90}
+              src={s.src}
+              alt={s.alt}
+              fill
+              priority={n === 0}
+              sizes="(min-width: 1280px) 1232px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={() => go(i - 1)}
+          aria-label="Previous slide"
+          className="mr-2 w-9 h-9 flex items-center justify-center border border-white/15 text-white hover:bg-[#E10600] hover:border-[#E10600] transition-colors"
+        >
+          <ChevronLeft size={16} />
+        </button>
+        {slides.map((s, n) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => go(n)}
+            aria-label={`Slide ${n + 1} of ${slides.length}`}
+            aria-current={n === i}
+            className={`h-1.5 transition-all ${n === i ? "w-10 bg-[#E10600]" : "w-5 bg-white/20 hover:bg-white/40"}`}
+          />
+        ))}
+        <button
+          type="button"
+          onClick={() => go(i + 1)}
+          aria-label="Next slide"
+          className="ml-2 w-9 h-9 flex items-center justify-center border border-white/15 text-white hover:bg-[#E10600] hover:border-[#E10600] transition-colors"
+        >
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function HydraSense() {
   const ref = useRef<HTMLDivElement>(null);
@@ -89,6 +192,16 @@ export default function HydraSense() {
           </motion.p>
         </div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mb-20"
+        >
+          <SlideShow />
+        </motion.div>
+
         {/* Main Content Grid */}
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left: Product Visual */}
@@ -99,28 +212,26 @@ export default function HydraSense() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            {/* Real unit — HydraSense control pendants */}
-            <div className="relative max-w-lg mx-auto">
+            {/* Collision-safe deck control: sense · slow · stop */}
+            <div className="relative">
               <div className="absolute -inset-6 rounded-3xl bg-[#E10600] opacity-[0.06] blur-3xl pointer-events-none" />
-              <div className="relative overflow-hidden border border-[#E10600]/25 bg-[#111] red-glow-sm">
-                <Image
-                  quality={90}
-                  src="/work/hydrasense/1.webp"
-                  alt="HydraSense deck control pendants for a car-carrier trailer, with deck-position diagram and indicators"
-                  width={1231}
-                  height={1099}
-                  sizes="(min-width: 1024px) 512px, 100vw"
-                  className="w-full h-auto"
+              <div className="relative overflow-hidden border border-[#E10600]/25 bg-[#111] red-glow-sm aspect-video">
+                <video
+                  className="absolute inset-0 w-full h-full object-cover"
+                  src="/hydrasense/collision-demo.mp4"
+                  poster="/hydrasense/collision-demo-poster.webp"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Animation: the deck sensor reads roof clearance, slows the deck as it approaches the car below, and halts it at 7 cm."
                 />
-                <div className="ai-scanner" />
-                <div className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-white bg-black/75 px-2 py-1">
-                  HYDRASENSE · CONTROL UNIT
-                </div>
               </div>
               <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#555] uppercase tracking-widest">
-                <span>Designed &amp; assembled in-house</span>
+                <span>Sense · slow · stop — illustration</span>
                 <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> Production units
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> In service on car carriers
                 </span>
               </div>
             </div>
