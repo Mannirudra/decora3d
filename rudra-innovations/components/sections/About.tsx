@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { MILESTONES, RECOGNITION, STATS, type Recognition } from "@/lib/content/about";
+import { MILESTONES, RECOGNITION, STATS, VISITS, type Recognition } from "@/lib/content/about";
 
 function CertificateViewer({ item, onClose }: { item: Recognition; onClose: () => void }) {
   useEffect(() => {
@@ -115,6 +115,58 @@ export default function About() {
             ))}
           </ol>
 
+        </div>
+
+        {/* Global exposure */}
+        <div className="section-label mb-8 inline-flex items-center gap-2">
+          <span className="w-6 h-px bg-[#E10600]" />
+          Global exposure
+        </div>
+        <div className="space-y-12 mb-24">
+          {VISITS.map((v) => (
+            <div key={v.title} className="grid lg:grid-cols-[280px_1fr] gap-6 lg:gap-10">
+              <div>
+                <div className="font-mono text-[11px] tracking-widest text-[#E10600] uppercase">
+                  {v.place} · {v.year}
+                </div>
+                <h3 className="text-white font-semibold text-xl mt-2">{v.title}</h3>
+                <p className="text-[#888] text-sm leading-relaxed mt-2">{v.body}</p>
+              </div>
+              <div className="grid gap-3 grid-cols-2 sm:grid-cols-3">
+                {v.media.map((m, i) => (
+                  <motion.figure
+                    key={m.src}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ delay: i * 0.08 }}
+                    className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-[#141414]"
+                  >
+                    {m.type === "video" ? (
+                      <video
+                        src={m.src}
+                        poster={m.poster}
+                        aria-label={m.alt}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                      />
+                    ) : (
+                      <Image quality={90} src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                    <figcaption className="absolute bottom-3 left-3 right-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white">
+                      <span className="w-4 h-px bg-[#E10600]" />
+                      {m.caption}
+                    </figcaption>
+                  </motion.figure>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Recognition */}

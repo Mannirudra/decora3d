@@ -46,9 +46,19 @@ export const MILESTONES: Milestone[] = [
     body: "Co-developed a Doppler-radar anti-collision device for gun-towing vehicles.",
   },
   {
+    year: "2025",
+    title: "Manufacturing collaboration in China",
+    body: "Visited manufacturing partners and machine-tool exhibitions in China to build supply and production collaborations — laser cutting, 5-axis machining and automation.",
+  },
+  {
     year: "2025–26",
     title: "Recognised for leadership in manufacturing",
     body: "Super Achiever Award (2025) and the award for Outstanding Contribution to the Electrical, Electronics & Engineering industry (2026), World Manufacturing Congress & Awards, Mumbai.",
+  },
+  {
+    year: "2026",
+    title: "IAA Transportation, Hannover",
+    body: "At IAA Transportation in Hannover, Germany — studying next-generation commercial vehicles, electrification and driver systems first-hand.",
   },
   {
     year: "Today",
@@ -98,5 +108,46 @@ export const RECOGNITION: Recognition[] = [
     issuer: "Siemens PLM Software",
     date: "2016 · NX 10",
     recipient: "Manish Saini",
+  },
+];
+
+export interface VisitMedia {
+  type: "image" | "video";
+  src: string;
+  poster?: string;
+  alt: string;
+  caption: string;
+}
+
+export interface Visit {
+  place: string;
+  year: string;
+  title: string;
+  body: string;
+  media: VisitMedia[];
+}
+
+/** Global exposure. China conference-room photo (party flag) deliberately not used. */
+export const VISITS: Visit[] = [
+  {
+    place: "Hannover, Germany",
+    year: "2026",
+    title: "IAA Transportation",
+    body: "The world's leading commercial-vehicle show — electrified trucks, autonomous concepts and cab systems we design for.",
+    media: [
+      { type: "image", src: "/visits/iaa-renault-premiere.webp", alt: "Rudra Innovations at the Renault Trucks world premiere, IAA Transportation Hannover", caption: "Renault Trucks world premiere" },
+      { type: "image", src: "/visits/iaa-faw-concept.webp", alt: "FAW 2036 TL.X autonomous truck concept at IAA Transportation", caption: "Autonomous truck concept" },
+    ],
+  },
+  {
+    place: "China",
+    year: "2025",
+    title: "Manufacturing collaboration",
+    body: "Partner meetings and machine-tool exhibitions — fibre-laser sheet cutting, 5-axis machining and factory automation.",
+    media: [
+      { type: "image", src: "/visits/china-partner-handshake.webp", alt: "Rudra Innovations meeting a manufacturing partner in China", caption: "Partner meeting" },
+      { type: "video", src: "/visits/china-laser-cutting.mp4", poster: "/visits/china-laser-cutting.webp", alt: "Fibre laser cutting sheet metal at an exhibition in China", caption: "Fibre-laser sheet cutting" },
+      { type: "video", src: "/visits/china-5axis.mp4", poster: "/visits/china-5axis.webp", alt: "Compact 5-axis machining centre at an exhibition in China", caption: "5-axis machining" },
+    ],
   },
 ];
