@@ -52,8 +52,8 @@ export const WORK: WorkItem[] = [
     summary:
       "Ruggedised enclosure for a handheld counter-UAV jamming system: RF-transparent glass-fibre radome, aluminium structure and printed sub-components.",
     images: [
-      img("antidrone-jammer", 1, "Anti-drone jammer enclosure — CAD render", "Radome and housing — surface/loft modelled"),
       img("antidrone-jammer", 2, "Anti-drone jammer — exploded assembly", "Exploded assembly, 14 ballooned components"),
+      img("antidrone-jammer", 1, "Anti-drone jammer enclosure — CAD render", "Radome and housing — surface/loft modelled"),
     ],
     facts: [
       { label: "Modelling", value: "Advanced surfacing & solid modelling" },

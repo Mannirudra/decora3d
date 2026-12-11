@@ -2,13 +2,13 @@
 
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const defects = [
-  { x: 34, y: 30, type: "Tooth chip", severity: "critical", conf: 98.2 },
-  { x: 66, y: 49, type: "Bore ovality", severity: "warn", conf: 94.7 },
-  { x: 41, y: 74, type: "Edge burr", severity: "minor", conf: 89.1 },
+  { type: "Scratch on boss", severity: "critical", conf: 98.2 },
+  { type: "Burr on mounting hole", severity: "warn", conf: 94.7 },
+  { type: "Flange face", severity: "ok", conf: 99.1 },
 ];
 
 const metrics = [
@@ -66,7 +66,6 @@ const capabilities = [
 export default function AIVision() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [activeDefect, setActiveDefect] = useState<number | null>(null);
 
   return (
     <section id="ai-vision" ref={ref} className="py-24 lg:py-32 bg-[#080808] relative overflow-hidden">
@@ -97,70 +96,23 @@ export default function AIVision() {
               </div>
 
               {/* Camera feed area */}
-              <div className="relative bg-[#050505] aspect-video">
-                {/* Grid overlay */}
-                <div className="absolute inset-0 blueprint-bg opacity-60 pointer-events-none" />
+              <div className="relative bg-[#050505] aspect-[3/2]">
+                <Image
+                  quality={90}
+                  src="/vision/inspection-flange.webp"
+                  alt="Machined aluminium flange with AI inspection boxes marking a scratch and a burr as defects and a clean surface as OK"
+                  fill
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover"
+                />
 
                 {/* Scanning line */}
                 <motion.div
                   animate={{ y: ["0%", "100%"] }}
                   transition={{ duration: 2.5, repeat: Infinity, ease: "linear", repeatDelay: 0.5 }}
-                  className="absolute left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#00ff88]/80 to-transparent"
-                  style={{ boxShadow: "0 0 12px rgba(0,255,136,0.6)" }}
+                  className="absolute left-0 top-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#00ff88]/70 to-transparent pointer-events-none"
+                  style={{ boxShadow: "0 0 12px rgba(0,255,136,0.5)" }}
                 />
-
-                {/* Inspected part (rendered from our own 3D model) */}
-                <Image
-                  src="/vision/inspection-part.webp"
-                  alt="Machined gear flange under camera inspection"
-                  fill
-                  sizes="(min-width: 1024px) 600px, 100vw"
-                  quality={90}
-                  className="object-contain p-4 grayscale-[30%] contrast-110"
-                />
-
-                {/* Defect markers */}
-                {defects.map((defect, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 1 + i * 0.4 }}
-                    style={{ left: `${defect.x}%`, top: `${defect.y}%` }}
-                    className="absolute cursor-pointer"
-                    onMouseEnter={() => setActiveDefect(i)}
-                    onMouseLeave={() => setActiveDefect(null)}
-                  >
-                    <div
-                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 ${
-                        defect.severity === "critical"
-                          ? "border-[#E10600] bg-[#E10600]/20"
-                          : defect.severity === "warn"
-                          ? "border-orange-400 bg-orange-400/20"
-                          : "border-yellow-400 bg-yellow-400/20"
-                      }`}
-                    >
-                      <div
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          defect.severity === "critical" ? "bg-[#E10600]" :
-                          defect.severity === "warn" ? "bg-orange-400" : "bg-yellow-400"
-                        } animate-pulse`}
-                      />
-                    </div>
-
-                    {/* Tooltip */}
-                    {activeDefect === i && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="absolute left-6 top-0 z-10 bg-[#0A0A0A] border border-white/10 rounded px-2 py-1.5 whitespace-nowrap pointer-events-none"
-                      >
-                        <div className="font-mono text-[9px] text-white">{defect.type}</div>
-                        <div className="font-mono text-[9px] text-[#555]">Conf: {defect.conf}%</div>
-                      </motion.div>
-                    )}
-                  </motion.div>
-                ))}
 
                 {/* Crosshair corners */}
                 <div className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#00ff88]/40" />
@@ -198,7 +150,7 @@ export default function AIVision() {
                   <div
                     className={`w-2 h-2 rounded-full shrink-0 ${
                       d.severity === "critical" ? "bg-[#E10600]" :
-                      d.severity === "warn" ? "bg-orange-400" : "bg-yellow-400"
+                      d.severity === "warn" ? "bg-yellow-400" : "bg-[#00ff88]"
                     }`}
                   />
                   <span className="text-white text-xs flex-1">{d.type}</span>
@@ -206,11 +158,11 @@ export default function AIVision() {
                   <span
                     className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
                       d.severity === "critical" ? "bg-[#E10600]/10 text-[#E10600]" :
-                      d.severity === "warn" ? "bg-orange-400/10 text-orange-400" :
-                      "bg-yellow-400/10 text-yellow-400"
+                      d.severity === "warn" ? "bg-yellow-400/10 text-yellow-400" :
+                      "bg-[#00ff88]/10 text-[#00ff88]"
                     }`}
                   >
-                    {d.severity.toUpperCase()}
+                    {d.severity === "critical" ? "DEFECT" : d.severity === "warn" ? "DEFECT" : "OK"}
                   </span>
                 </motion.div>
               ))}
